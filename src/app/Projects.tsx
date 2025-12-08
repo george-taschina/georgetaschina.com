@@ -14,6 +14,22 @@ type ProjectItem = {
 const Projects = () => {
   const projects: ProjectItem[] = [
     {
+      src: "/chefhub.jpeg",
+      alt: "ChefHub",
+      title: "ChefHub - Cofounder & Lead Developer",
+      description: "Italy's premier culinary professional marketplace that I cofounded and entirely developed. Built with NestJS, Nuxt.js, PostgreSQL, and GCP, achieving 80%+ Lighthouse scores and 60% reduction in bug resolution time.",
+      link: "/chefhub",
+      imageMerit: "Photo by ChefHub",
+    },
+    {
+      src: "/fleequid.jpeg",
+      alt: "Fleequid",
+      title: "Senior Software Engineer at Fleequid",
+      description: "B2B commercial vehicle marketplace where I architect full-stack solutions using NestJS, Nuxt.js, and PostgreSQL, building complex auction systems, payment integrations, and value-added services.",
+      link: "/fleequid",
+      imageMerit: "Photo by Fleequid",
+    },
+    {
       src: "/facile.jpg",
       alt: "Facile.it Partner",
       title: "Facile.it Partner",

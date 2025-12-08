@@ -9,26 +9,26 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@types/node": "18.15.11",
-    "@types/react": "18.2.25",
-    "@types/react-dom": "18.0.11",
-    "autoprefixer": "10.4.14",
-    "eslint": "8.38.0",
-    "eslint-config-next": "13.3.0",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.17",
+    "@types/react-dom": "18.3.5",
+    "autoprefixer": "10.4.20",
+    "eslint": "9.17.0",
+    "eslint-config-next": "^15.5.7",
     "georgetaschina.com": "file:",
-    "next": "13.3.0",
-    "postcss": "8.4.21",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-particles": "^2.9.3",
-    "react-slick": "^0.29.0",
+    "next": "^15.5.7",
+    "postcss": "8.4.49",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-particles": "^2.12.2",
+    "react-slick": "^0.30.2",
     "slick-carousel": "^1.8.1",
-    "tailwindcss": "3.3.1",
-    "tsparticles": "^2.9.3",
-    "tsparticles-engine": "^2.9.3",
-    "typescript": "5.0.4"
+    "tailwindcss": "3.4.17",
+    "tsparticles": "^2.12.0",
+    "tsparticles-engine": "^2.12.0",
+    "typescript": "5.7.2"
   },
   "devDependencies": {
-    "@types/react-slick": "^0.23.10"
+    "@types/react-slick": "^0.23.13"
   }
 }

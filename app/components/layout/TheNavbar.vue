@@ -5,10 +5,11 @@ const isMenuOpen = ref(false)
 const isScrolled = ref(false)
 
 const navLinks = [
-  { name: '01. About', href: '#about' },
-  { name: '02. Experience', href: '#experience' },
-  { name: '03. Projects', href: '#projects' },
-  { name: '04. Contact', href: '#contact' },
+  { name: '01. Services', href: '#services' },
+  { name: '02. About', href: '#about' },
+  { name: '03. Experience', href: '#experience' },
+  { name: '04. Projects', href: '#projects' },
+  { name: '05. Contact', href: '#contact' },
 ]
 
 onMounted(() => {
@@ -46,7 +47,7 @@ function closeMenu() {
       </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden lg:flex items-center gap-6">
         <a
           v-for="link in navLinks"
           :key="link.name"
@@ -56,16 +57,16 @@ function closeMenu() {
           {{ link.name }}
         </a>
         <a
-          href="mailto:g.taschina@georgetaschina.com"
+          href="mailto:g.taschina@georgetaschina.com?subject=20-minute%20AI%20sprint%20call"
           class="px-4 py-2 text-sm font-mono border border-primary text-primary rounded hover:bg-primary hover:text-primary-foreground transition-colors"
         >
-          Contact
+          Book a call
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
       <button
-        class="md:hidden p-2 text-foreground"
+        class="lg:hidden p-2 text-foreground"
         @click="toggleMenu"
         aria-label="Toggle menu"
       >
@@ -85,7 +86,7 @@ function closeMenu() {
     >
       <div
         v-if="isMenuOpen"
-        class="md:hidden bg-card border-b border-border"
+        class="lg:hidden bg-card border-b border-border"
       >
         <div class="flex flex-col p-4 gap-4">
           <a
@@ -98,11 +99,11 @@ function closeMenu() {
             {{ link.name }}
           </a>
           <a
-            href="mailto:g.taschina@georgetaschina.com"
+            href="mailto:g.taschina@georgetaschina.com?subject=20-minute%20AI%20sprint%20call"
             class="px-4 py-3 text-sm font-mono border border-primary text-primary rounded text-center hover:bg-primary hover:text-primary-foreground transition-colors"
             @click="closeMenu"
           >
-            Contact
+            Book a call
           </a>
         </div>
       </div>

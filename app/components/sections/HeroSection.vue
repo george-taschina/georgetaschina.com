@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Github, Linkedin, Mail, Terminal, ArrowDown } from 'lucide-vue-next'
 
-const isVisible = ref(false)
 const typedText = ref('')
 const showCursor = ref(true)
 
@@ -9,7 +8,6 @@ const fullText = 'george.execute()'
 
 onMounted(() => {
   setTimeout(() => {
-    isVisible.value = true
     typeText()
   }, 300)
 })
@@ -22,9 +20,9 @@ async function typeText() {
 }
 
 const stats = [
+  { value: '8+', label: 'Years', description: 'Backend & Cloud' },
   { value: '30%', label: 'Conversion Increase', description: 'At Fleequid' },
   { value: '0', label: 'Downtime', description: 'Cloud Migration' },
-  { value: '6+', label: 'Years', description: 'Building Systems' },
 ]
 
 const socialLinks = [
@@ -44,11 +42,12 @@ const socialLinks = [
 
     <div class="container mx-auto px-4 relative z-10">
       <Transition
+        appear
         enter-active-class="transition-all duration-700 ease-out"
         enter-from-class="opacity-0"
         enter-to-class="opacity-100"
       >
-        <div v-if="isVisible" class="max-w-5xl mx-auto">
+        <div class="max-w-5xl mx-auto">
           <!-- Terminal window -->
           <div class="terminal-window mb-12">
             <div class="terminal-header">
@@ -68,8 +67,8 @@ const socialLinks = [
                 <p><span class="code-keyword">const</span> <span class="text-foreground">engineer</span> = {</p>
                 <p class="pl-4"><span class="code-property">name</span>: <span class="code-string">"George Cosmin Taschina"</span>,</p>
                 <p class="pl-4"><span class="code-property">role</span>: <span class="code-string">"Senior Software Engineer"</span>,</p>
-                <p class="pl-4"><span class="code-property">focus</span>: [<span class="code-string">"Backend"</span>, <span class="code-string">"Cloud"</span>, <span class="code-string">"Architecture"</span>],</p>
-                <p class="pl-4"><span class="code-property">status</span>: <span class="code-string">"Open to opportunities"</span></p>
+                <p class="pl-4"><span class="code-property">focus</span>: [<span class="code-string">"AI Agents"</span>, <span class="code-string">"RAG"</span>, <span class="code-string">"Backend"</span>],</p>
+                <p class="pl-4"><span class="code-property">status</span>: <span class="code-string">"Taking on 4-week sprints"</span></p>
                 <p>};</p>
               </div>
             </div>
@@ -80,18 +79,20 @@ const socialLinks = [
             <!-- Headline -->
             <div class="space-y-4">
               <p class="text-primary font-mono text-sm tracking-wider">
-                <span class="text-muted-foreground">&gt;</span> Senior Software Engineer
+                <span class="text-muted-foreground">&gt;</span> Senior Engineer — AI Agents &amp; RAG
               </p>
               <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.1]">
-                I build systems that
-                <span class="text-primary glow-text">scale</span>
+                Internal AI that
+                answers from
+                <span class="text-primary glow-text">your own docs</span>
                 <br />
-                and don't break at
-                <span class="text-accent">3am</span>
+                — live in
+                <span class="text-accent">4 weeks</span>
               </h1>
               <p class="text-lg md:text-xl text-muted-foreground max-w-2xl">
-                From zero-downtime cloud migrations to increasing conversion rates by 30% —
-                I architect backend solutions that actually work in production.
+                RAG systems and agentic workflows for teams drowning in Confluence, Drive and
+                support tickets — built by an engineer with 8 years of backend in production,
+                so it survives contact with real data.
               </p>
             </div>
 
@@ -107,11 +108,18 @@ const socialLinks = [
             <!-- CTA and socials -->
             <div class="flex flex-col sm:flex-row items-start gap-6">
               <a
-                href="#experience"
+                href="#services"
                 class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground font-medium rounded hover:bg-primary/90 transition-colors"
               >
                 <Terminal class="w-4 h-4" />
-                View My Work
+                See the sprint
+              </a>
+
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 px-6 py-3 border border-border text-foreground font-medium rounded hover:border-primary hover:text-primary transition-colors"
+              >
+                Past work
               </a>
 
               <div class="flex items-center gap-4">

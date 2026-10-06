@@ -15,7 +15,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'George Taschina | Senior Software Engineer',
+      title: 'George Taschina | AI Agents & RAG Systems for Your Own Docs',
       htmlAttrs: {
         lang: 'en',
       },
@@ -24,18 +24,18 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Senior Software Engineer who increased conversion rates by 30% and led zero-downtime cloud migrations. 6+ years building scalable systems with Node.js, TypeScript, and GCP.'
+          content: 'I build internal AI assistants that answer from your own documents. RAG systems and agentic workflows delivered in fixed-scope 4-week sprints. 8 years of backend engineering with Node.js, TypeScript, Kubernetes and GCP.'
         },
         { name: 'author', content: 'George Taschina' },
-        { name: 'keywords', content: 'Senior Software Engineer, Full Stack Developer, NestJS, Nuxt.js, TypeScript, Cloud Architect, George Taschina' },
+        { name: 'keywords', content: 'George Taschina, RAG engineer, AI agent developer, agentic workflows, internal knowledge assistant, LLMOps, Node.js, TypeScript, NestJS, Kubernetes, Cloud Architect' },
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: 'https://georgetaschina.com' },
-        { property: 'og:title', content: 'George Taschina | Senior Software Engineer' },
-        { property: 'og:description', content: 'Senior Software Engineer with 7+ years of experience building scalable web solutions.' },
+        { property: 'og:title', content: 'George Taschina | AI Agents & RAG Systems for Your Own Docs' },
+        { property: 'og:description', content: 'Internal AI assistants that answer from your own documents, delivered in fixed-scope 4-week sprints.' },
         { property: 'og:image', content: '/main_title.webp' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'George Taschina | Senior Software Engineer' },
-        { name: 'twitter:description', content: 'Senior Software Engineer with 7+ years of experience building scalable web solutions.' },
+        { name: 'twitter:title', content: 'George Taschina | AI Agents & RAG Systems for Your Own Docs' },
+        { name: 'twitter:description', content: 'Internal AI assistants that answer from your own documents, delivered in fixed-scope 4-week sprints.' },
         { name: 'twitter:image', content: '/main_title.webp' },
       ],
       link: [

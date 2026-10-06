@@ -7,19 +7,19 @@ import { Mail, Send, MapPin, Phone } from 'lucide-vue-next'
     <div class="container mx-auto px-4">
       <!-- Section header -->
       <div class="section-divider mb-16">
-        <span class="font-mono">04. contact()</span>
+        <span class="font-mono">05. contact()</span>
       </div>
 
       <div class="max-w-2xl mx-auto text-center">
         <h2 class="text-3xl md:text-5xl font-bold mb-6">
-          Let's build something
-          <span class="text-primary glow-text">together</span>
+          Twenty minutes,
+          <span class="text-primary glow-text">then a straight answer</span>
         </h2>
 
         <p class="text-muted-foreground text-lg mb-8">
-          I'm currently open to new opportunities. Whether you have a project in mind,
-          need a senior engineer for your team, or just want to chat about backend architecture —
-          my inbox is always open.
+          If your team keeps answering the same questions out of a wiki nobody can search,
+          tell me what the problem looks like. In one call I can tell you whether a four-week
+          sprint makes sense — and if it doesn't, I'll say so.
         </p>
 
         <!-- Terminal-style contact info -->
@@ -42,11 +42,11 @@ import { Mail, Send, MapPin, Phone } from 'lucide-vue-next'
 
         <!-- CTA -->
         <a
-          href="mailto:g.taschina@georgetaschina.com"
+          href="mailto:g.taschina@georgetaschina.com?subject=20-minute%20AI%20sprint%20call"
           class="inline-flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-medium rounded hover:bg-primary/90 transition-colors group"
         >
           <Mail class="w-5 h-5" />
-          Say Hello
+          Book the 20-min call
           <Send class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </a>
 

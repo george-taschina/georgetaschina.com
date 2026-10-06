@@ -3,12 +3,31 @@ import { GitCommit, ExternalLink } from 'lucide-vue-next'
 
 const experiences = [
   {
+    // TODO: add the stack you actually touch at TryHackMe — left empty rather
+    // than guessed.
+    hash: '9b1e5f2',
+    role: 'Senior Software Engineer',
+    company: 'TryHackMe',
+    location: 'Remote',
+    period: '2025 - Present',
+    type: 'current',
+    impact: 'Experiments & AI tooling',
+    description: 'Senior engineer building a cybersecurity learning platform',
+    highlights: [
+      'Running paywall experiments end-to-end: hypothesis, rollout, measurement',
+      'Driving AI adoption across the engineering team — tooling and workflows developers actually use',
+      'Automating recurring engineering workflows to remove manual toil',
+      'Collaborating daily with an international, remote-first team across time zones',
+    ],
+    tech: [],
+  },
+  {
     hash: 'a7f3d2e',
     role: 'Senior Software Engineer',
     company: 'Fleequid',
     location: 'Remote',
-    period: 'Mar 2025 - Present',
-    type: 'current',
+    period: 'Mar 2025 - 2026',
+    type: 'feat',
     impact: '+30% conversion rate',
     description: 'Architecting backend solutions for B2B commercial vehicle marketplace',
     highlights: [
@@ -132,7 +151,7 @@ const getCommitTypeColor = (type: string) => {
     <div class="container mx-auto px-4">
       <!-- Section header -->
       <div class="section-divider mb-16">
-        <span class="font-mono">02. git log --oneline</span>
+        <span class="font-mono">03. git log --oneline</span>
       </div>
 
       <div class="max-w-4xl mx-auto">
@@ -141,7 +160,7 @@ const getCommitTypeColor = (type: string) => {
           <span class="text-muted-foreground font-mono text-lg ml-2">// career.commits</span>
         </h2>
         <p class="text-muted-foreground mb-12">
-          <span class="font-mono text-primary">6+ years</span> of shipping code that matters.
+          <span class="font-mono text-primary">8+ years</span> of shipping code that matters.
           Here's the changelog.
         </p>
 

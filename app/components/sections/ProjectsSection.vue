@@ -3,6 +3,21 @@ import { ExternalLink, Folder, Star } from 'lucide-vue-next'
 
 const projects = [
   {
+    name: 'Document-to-ADR Pipeline',
+    role: 'RAG / AI Engineering',
+    description:
+      'Event-driven pipeline that ingests Confluence pages and turns them into structured ADRs using Claude, Kafka and Kubernetes.',
+    impact: 'Open source',
+    tech: ['Claude', 'Kafka', 'Kubernetes', 'TypeScript'],
+    highlights: [
+      'Document ingestion grounded in real enterprise content',
+      'Event-driven, deployed on Kubernetes',
+      'The retrieval spine behind the live assistant demo',
+    ],
+    link: 'https://github.com/george-taschina/confluence-document-parser',
+    featured: true,
+  },
+  {
     name: 'ChefHub',
     role: 'Cofounder & Lead Developer',
     description: "Italy's premier culinary professional marketplace. Cofounded and entirely built from market research to production.",
@@ -86,7 +101,7 @@ const otherProjects = projects.filter(p => !p.featured)
     <div class="container mx-auto px-4">
       <!-- Section header -->
       <div class="section-divider mb-16">
-        <span class="font-mono">03. projects.map()</span>
+        <span class="font-mono">04. projects.map()</span>
       </div>
 
       <div class="max-w-6xl mx-auto">

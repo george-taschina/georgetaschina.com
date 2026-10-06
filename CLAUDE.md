@@ -36,6 +36,7 @@ app/
 │   │   └── TheFooter.vue      # Simple footer
 │   └── sections/
 │       ├── HeroSection.vue    # Terminal window + typing animation
+│       ├── ServicesSection.vue # The offer: fixed-scope 4-week AI sprint + demo
 │       ├── AboutSection.vue   # Skills as config file display
 │       ├── ExperienceSection.vue # Git-log style career timeline
 │       ├── ProjectsSection.vue   # Metric-focused project cards

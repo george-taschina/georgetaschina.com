@@ -1,217 +1,319 @@
 <script setup lang="ts">
-import { Check, X, ArrowRight, ExternalLink, Github } from 'lucide-vue-next'
+import {
+  Check,
+  X,
+  ArrowRight,
+  ExternalLink,
+  Github,
+  Building2,
+  Cpu,
+  FileSearch,
+  Award,
+  ShieldCheck,
+} from 'lucide-vue-next'
 
-// TODO: set this to the live demo URL once it ships (target: 7 Oct 2026).
-// While empty the CTA falls back to a "send me the link" mailto, so the page
-// stays honest and clickable before the demo is up.
-const DEMO_URL = ''
 const DEMO_REPO = 'https://github.com/george-taschina/confluence-document-parser'
-const CONTACT = 'mailto:g.taschina@georgetaschina.com?subject=20-minute%20AI%20sprint%20call'
-const DEMO_REQUEST = 'mailto:g.taschina@georgetaschina.com?subject=Send%20me%20the%20AI%20demo%20link'
+const CONTACT_SPRINT = 'mailto:g.taschina@georgetaschina.com?subject=4-Week%20Production%20AI%20%2F%20RAG%20Sprint%20Discovery'
+const CONTACT_VOUCHER = 'mailto:g.taschina@georgetaschina.com?subject=Consulenza%20AI%20Sartoriale%20%2F%20Voucher%20Digitalizzazione%20PMI%202026'
 
-const includes = [
-  'Ingestion and chunking pipeline over your document estate',
-  'Retrieval that respects your existing permissions',
-  'Team-facing chat interface with citations back to the source',
-  'Evaluation harness, so you can tell when it is wrong',
-  'Deployment to your infrastructure, plus handover documentation',
+const engagementPillars = [
+  {
+    code: 'ENGAGEMENT 01',
+    icon: FileSearch,
+    title: 'Production RAG & Knowledge Assistants',
+    subtitle: 'Fixed-Scope 4-Week Engineering Sprint',
+    description:
+      'Turn fragmented enterprise documentation (Confluence, Google Drive, Notion, PDFs, SQL) into an audited, permission-aware knowledge assistant with mandatory source citations and automated evaluation.',
+    deliverables: [
+      'Hybrid ingestion & semantic + lexical (BM25) chunking pipeline',
+      'Document-level ACL & permission enforcement prior to retrieval',
+      'Web or Slack/Teams interface with inline verifiable citations',
+      'Golden-dataset evaluation harness & OpenTelemetry trace dashboard',
+    ],
+  },
+  {
+    code: 'ENGAGEMENT 02',
+    icon: Cpu,
+    title: 'Internal AI Enablement & MCP Factories',
+    subtitle: 'Autonomous Agent & Engineering Velocity',
+    description:
+      'Custom Model Context Protocol (MCP) servers, PydanticAI / Claude agent harnesses, and automated engineering workflows that eliminate repetitive operational toil across product and support teams.',
+    deliverables: [
+      'Custom JSON-RPC MCP tool servers connected to internal APIs & DBs',
+      'Deterministic guardrails, schema validation & human-in-the-loop gates',
+      'Cloud deployment (GCP / AWS / Kubernetes) or private local GPU (Qwen3 / Ollama)',
+      'Full team onboarding, architectural ADRs & handover runbooks',
+    ],
+  },
+  {
+    code: 'ENGAGEMENT 03',
+    icon: Building2,
+    title: 'B2B AI Advisory & PMI Digitalization (Italy / EU)',
+    subtitle: 'AI Sartoriale & Institutional Grant Readiness',
+    description:
+      'Tailored AI automation ("AI Sartoriale") and technical architecture for Italian SMEs and European B2B companies — structured to qualify for regional and Chamber of Commerce digitalization grants.',
+    deliverables: [
+      'Eligible technical scope for Voucher Digitalizzazione PMI 2026 (CCIAA Alessandria-Asti & Regione Piemonte)',
+      'Automated document processing, technical quote generation & CRM agents',
+      'GDPR-compliant data residency & private model deployment options',
+      'Executive ROI metrics tied directly to operational hours saved or conversion lift',
+    ],
+  },
 ]
 
-const excludes = [
-  'Fine-tuning foundation models',
-  'Reorganising your document estate',
-  'Open-ended support after handover',
+const sprintIncludes = [
+  'Ingestion, hybrid indexing & reranking over your real document estate',
+  'Strict permission & role-based access control alignment',
+  'Production interface with verifiable citations back to source sections',
+  'Automated evaluation harness (CI regression suite + LLM-as-a-judge)',
+  'Deployment on your cloud or private infrastructure with full handover docs',
 ]
 
-const steps = [
+const sprintExcludes = [
+  'Open-ended "AI strategy decks" without shipped production software',
+  'Pre-training or expensive foundation model fine-tuning when RAG + tools solve it',
+  'Mandatory lock-in retainers after the 4-week handover is complete',
+]
+
+const timelineSteps = [
   {
     n: '01',
-    title: 'Call',
-    body: 'Twenty minutes. We agree the one system and the one metric. If a sprint is not the right answer, I will say so.',
+    phase: 'Discovery Call (20 Min)',
+    title: 'Scope & Metric Alignment',
+    body: 'We define one high-impact workflow and one measurable acceptance metric. If a 4-week sprint is not the right technical fit, I tell you immediately.',
   },
   {
     n: '02',
-    title: 'Week 1',
-    body: 'Access granted, ingestion pipeline built, retrieval spine standing on your real data.',
+    phase: 'Week 1',
+    title: 'Ingestion & Retrieval Spine',
+    body: 'Infrastructure provisioning, data connectors, hybrid vector + lexical indexing, and baseline evaluation dataset assembled from real queries.',
   },
   {
     n: '03',
-    title: 'Weeks 2–3',
-    body: 'Chat interface, permissions, evaluation harness, and iteration against the metric.',
+    phase: 'Weeks 2–3',
+    title: 'Agent Harness, ACLs & Evaluation',
+    body: 'MCP tool integration, permission filtering, citation verification, and iterative optimization against the golden evaluation benchmark.',
   },
   {
     n: '04',
-    title: 'Week 4',
-    body: 'Running on your infrastructure, demoed to your team, documented and handed over.',
+    phase: 'Week 4',
+    title: 'Production Handover & Telemetry',
+    body: 'Deployed to your environment with OpenTelemetry/Grafana observability, architectural documentation, and live engineering walkthrough.',
   },
 ]
 </script>
 
 <template>
-  <section id="services" class="py-24 relative">
+  <section id="services" class="py-28 relative border-t border-border/60">
     <div class="container mx-auto px-4">
-      <!-- Section header -->
-      <div class="section-divider mb-16">
-        <span class="font-mono">01. services.ts</span>
-      </div>
-
       <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          One sprint. One deliverable.
-          <span class="text-primary glow-text">Four weeks.</span>
-        </h2>
-        <p class="text-muted-foreground mb-12 max-w-3xl">
-          No retainers, no "AI strategy workshops", no paid discovery phase. You get one
-          working system running on your own documents — plus the number that tells you
-          whether it worked.
-          <span class="text-muted-foreground font-mono text-lg ml-2">// fixed scope, fixed price</span>
-        </p>
+        <!-- Section Eyebrow -->
+        <div class="section-divider mb-12">
+          <span>01 // ADVISORY &amp; PRODUCTION AI SPRINTS</span>
+        </div>
 
-        <!-- Offer + in/out of scope -->
-        <div class="grid lg:grid-cols-2 gap-6 mb-16">
-          <!-- sprint.config.ts -->
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-dot bg-red-500" />
-              <div class="terminal-dot bg-yellow-500" />
-              <div class="terminal-dot bg-green-500" />
-              <span class="ml-4 text-xs text-muted-foreground font-mono">sprint.config.ts</span>
-            </div>
-            <div class="terminal-body text-sm space-y-1">
-              <p class="code-keyword">const</p>
-              <p class="text-foreground">sprint = {</p>
-              <p class="pl-4"><span class="code-property">duration</span>: <span class="code-string">"4 weeks"</span>,</p>
-              <p class="pl-4"><span class="code-property">deliverable</span>: <span class="code-string">"internal AI assistant, live on your docs"</span>,</p>
-              <p class="pl-4"><span class="code-property">sources</span>: [<span class="code-string">"Confluence"</span>, <span class="code-string">"Drive"</span>, <span class="code-string">"Wiki"</span>, <span class="code-string">"PDFs"</span>],</p>
-              <p class="pl-4"><span class="code-property">metric</span>: <span class="code-string">"one number we agree before day one"</span>,</p>
-              <p class="pl-4"><span class="code-property">scope</span>: <span class="code-string">"fixed — written down, signed off"</span>,</p>
-              <p class="pl-4"><span class="code-property">price</span>: <span class="code-string">"flat — quoted after the 20-min call"</span>,</p>
-              <p class="pl-4"><span class="code-property">status</span>: <span class="code-string">"booking next sprint"</span></p>
-              <p>}</p>
+        <!-- Section Heading -->
+        <div class="grid lg:grid-cols-12 gap-8 items-end mb-16">
+          <div class="lg:col-span-8 space-y-4">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12]">
+              One engineering sprint. One production system.
+              <span class="text-primary">Delivered in four weeks.</span>
+            </h2>
+            <p class="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl">
+              No open-ended billing, no slide-deck consulting. You receive a production-hardened AI assistant,
+              RAG pipeline, or MCP agent workflow running on your own infrastructure — complete with an automated
+              evaluation harness that proves its accuracy.
+            </p>
+          </div>
+          <div class="lg:col-span-4 lg:text-right">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-secondary/60 border border-border text-xs font-mono text-foreground">
+              <ShieldCheck class="w-4 h-4 text-primary" />
+              <span>Fixed Scope • Fixed Price • Full IP Ownership</span>
             </div>
           </div>
+        </div>
 
-          <!-- Scope -->
-          <div class="grid gap-6">
-            <div class="metric-card">
-              <h3 class="font-bold mb-4 flex items-center gap-2">
-                <Check class="w-5 h-5 text-primary" />
-                What you get
-              </h3>
-              <ul class="space-y-2">
-                <li
-                  v-for="item in includes"
-                  :key="item"
-                  class="text-sm text-muted-foreground flex items-start gap-2"
-                >
-                  <span class="text-primary mt-1">→</span>
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
+        <!-- Three Core Engagement Pillars -->
+        <div class="grid lg:grid-cols-3 gap-6 mb-16">
+          <div
+            v-for="pillar in engagementPillars"
+            :key="pillar.code"
+            class="arch-panel p-6 flex flex-col justify-between hover-lift"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-[11px] font-mono text-primary uppercase tracking-wider">
+                  {{ pillar.code }}
+                </span>
+                <div class="p-2 rounded-lg bg-secondary/70 border border-border">
+                  <component :is="pillar.icon" class="w-4 h-4 text-primary" />
+                </div>
+              </div>
 
-            <div class="p-5 border border-border rounded-lg">
-              <h3 class="font-bold mb-4 flex items-center gap-2">
-                <X class="w-5 h-5 text-muted-foreground" />
-                What it does not include
+              <h3 class="text-xl font-bold text-foreground mb-1">
+                {{ pillar.title }}
               </h3>
-              <ul class="space-y-2">
-                <li
-                  v-for="item in excludes"
-                  :key="item"
-                  class="text-sm text-muted-foreground flex items-start gap-2"
-                >
-                  <span class="text-muted-foreground mt-1">×</span>
-                  {{ item }}
-                </li>
-              </ul>
-              <p class="text-xs text-muted-foreground font-mono mt-4">
-                // this is why the price is flat
+              <p class="text-xs font-mono text-accent mb-4">
+                {{ pillar.subtitle }}
+              </p>
+
+              <p class="text-sm text-muted-foreground leading-relaxed mb-6">
+                {{ pillar.description }}
               </p>
             </div>
-          </div>
-        </div>
 
-        <!-- How it works -->
-        <div class="mb-16">
-          <h3 class="font-mono text-sm text-muted-foreground mb-6">
-            <span class="text-primary">$</span> how-it-works --timeline
-          </h3>
-          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div
-              v-for="step in steps"
-              :key="step.n"
-              class="p-5 border border-border rounded-lg hover:border-primary/50 transition-colors"
-            >
-              <div class="text-2xl font-bold text-primary font-mono mb-2">{{ step.n }}</div>
-              <h4 class="font-bold mb-2">{{ step.title }}</h4>
-              <p class="text-sm text-muted-foreground">{{ step.body }}</p>
+            <div class="pt-4 border-t border-border/70">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-2.5">
+                Key Deliverables
+              </div>
+              <ul class="space-y-2">
+                <li
+                  v-for="item in pillar.deliverables"
+                  :key="item"
+                  class="text-xs text-secondary-foreground flex items-start gap-2"
+                >
+                  <Check class="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <!-- Demo + credibility -->
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <div class="terminal-dot bg-red-500" />
-            <div class="terminal-dot bg-yellow-500" />
-            <div class="terminal-dot bg-green-500" />
-            <span class="ml-4 text-xs text-muted-foreground font-mono">demo.sh</span>
+        <!-- 4-Week Execution Blueprint & Scope Specification -->
+        <div class="grid lg:grid-cols-12 gap-8 mb-16">
+          <!-- Left: 4-Week Timeline (7 cols) -->
+          <div class="lg:col-span-7 arch-panel p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-border">
+              <div>
+                <span class="text-[11px] font-mono text-primary uppercase tracking-wider">EXECUTION PROTOCOL</span>
+                <h3 class="text-xl font-bold text-foreground mt-0.5">4-Week Delivery Architecture</h3>
+              </div>
+              <span class="text-xs font-mono text-muted-foreground">Sprint Cadence</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div
+                v-for="step in timelineSteps"
+                :key="step.n"
+                class="p-4 rounded-lg bg-secondary/30 border border-border/80 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-mono font-semibold text-primary">{{ step.phase }}</span>
+                    <span class="text-xs font-mono text-muted-foreground">{{ step.n }}</span>
+                  </div>
+                  <h4 class="text-sm font-bold text-foreground mb-1.5">{{ step.title }}</h4>
+                  <p class="text-xs text-muted-foreground leading-relaxed">{{ step.body }}</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="terminal-body">
-            <div class="grid md:grid-cols-2 gap-8 items-start">
-              <div class="space-y-3">
-                <p><span class="text-muted-foreground">$</span> <span class="code-function">open</span> <span class="code-string">"./internal-assistant"</span></p>
-                <p class="text-muted-foreground">
-                  A working assistant over a real Confluence export — ingestion, retrieval,
-                  answers with citations. <span class="text-foreground">Same pipeline you would get.</span>
-                </p>
-                <p class="text-muted-foreground text-sm">
-                  Built by a backend engineer with <span class="text-foreground">8 years in production</span>:
-                  zero-downtime GCP migration, +30% conversion lift, and years leading teams.
-                  I build the retrieval and infrastructure parts that make demos survive real data.
-                </p>
+
+          <!-- Right: Scope Contract (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="metric-card flex-1">
+              <h3 class="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                <Check class="w-4 h-4 text-primary" />
+                Included in Every Sprint
+              </h3>
+              <ul class="space-y-2.5">
+                <li
+                  v-for="item in sprintIncludes"
+                  :key="item"
+                  class="text-xs text-muted-foreground flex items-start gap-2.5"
+                >
+                  <span class="text-primary font-mono mt-0.5">→</span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-6 rounded-xl bg-card/60 border border-border">
+              <h3 class="text-base font-bold text-foreground mb-3 flex items-center gap-2">
+                <X class="w-4 h-4 text-muted-foreground" />
+                Deliberately Out of Scope
+              </h3>
+              <ul class="space-y-2">
+                <li
+                  v-for="item in sprintExcludes"
+                  :key="item"
+                  class="text-xs text-muted-foreground flex items-start gap-2.5"
+                >
+                  <span class="text-muted-foreground font-mono mt-0.5">×</span>
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Implementation & Italian B2B / CCIAA Grant Callout -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Open-Source Reference Spine -->
+          <div class="lg:col-span-7 arch-panel p-6 sm:p-8 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono text-primary">
+                <span>OPEN-SOURCE REFERENCE IMPLEMENTATION</span>
               </div>
+              <h3 class="text-xl font-bold text-foreground">
+                Event-Driven Confluence-to-ADR Ingestion &amp; Retrieval Spine
+              </h3>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                Inspect the production architecture I use to ingest enterprise Confluence workspaces, extract structured
+                Architectural Decision Records (ADRs) with Claude, stream updates via Kafka, and run containerized
+                workloads on Kubernetes.
+              </p>
+            </div>
 
-              <div class="flex flex-col sm:flex-row md:flex-col gap-3">
-                <a
-                  v-if="DEMO_URL"
-                  :href="DEMO_URL"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-primary-foreground font-medium rounded hover:bg-primary/90 transition-colors"
-                >
-                  Open the live demo
-                  <ArrowRight class="w-4 h-4" />
-                </a>
-                <a
-                  v-else
-                  :href="DEMO_REQUEST"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-primary-foreground font-medium rounded hover:bg-primary/90 transition-colors"
-                >
-                  Request the demo link
-                  <ArrowRight class="w-4 h-4" />
-                </a>
+            <div class="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-border/70">
+              <a
+                :href="CONTACT_SPRINT"
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-xs font-mono font-medium rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                <span>Schedule 20-Min Discovery Call</span>
+                <ArrowRight class="w-3.5 h-3.5" />
+              </a>
 
-                <a
-                  :href="DEMO_REPO"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 border border-border text-foreground font-medium rounded hover:border-primary hover:text-primary transition-colors"
-                >
-                  <Github class="w-4 h-4" />
-                  Source
-                  <ExternalLink class="w-3.5 h-3.5" />
-                </a>
+              <a
+                :href="DEMO_REPO"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 bg-secondary/60 border border-border text-foreground text-xs font-mono rounded-lg hover:border-primary/50 hover:text-primary transition-colors"
+              >
+                <Github class="w-3.5 h-3.5" />
+                <span>Inspect Architecture on GitHub</span>
+                <ExternalLink class="w-3 h-3" />
+              </a>
+            </div>
+          </div>
 
-                <a
-                  :href="CONTACT"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 border border-primary text-primary font-medium rounded hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  Book the 20-min call
-                  <ArrowRight class="w-4 h-4" />
-                </a>
+          <!-- Italian SME & Institutional Grant Advisory Box -->
+          <div class="lg:col-span-5 arch-panel p-6 sm:p-8 bg-gradient-to-br from-card via-card to-secondary/40 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono text-accent">
+                <Award class="w-4 h-4" />
+                <span>ITALY &amp; PIEDMONT B2B ADVISORY</span>
               </div>
+              <h3 class="text-xl font-bold text-foreground">
+                AI Sartoriale &amp; Voucher Digitalizzazione PMI 2026
+              </h3>
+              <p class="text-xs text-muted-foreground leading-relaxed">
+                Based in Alessandria (Piedmont), I partner directly with Italian SMEs and industrial teams to design and deploy
+                bespoke AI automations (<span class="text-foreground font-medium">AI Sartoriale</span>) — structured in compliance with
+                <span class="text-foreground font-medium">Camera di Commercio Alessandria-Asti</span> and
+                <span class="text-foreground font-medium">Regione Piemonte</span> digitalization grant frameworks.
+              </p>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-border/70">
+              <a
+                :href="CONTACT_VOUCHER"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-primary/60 text-primary text-xs font-mono font-medium rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors"
+              >
+                <span>Richiedi Valutazione Tecnica / Bando PMI</span>
+                <ArrowRight class="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>

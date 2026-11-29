@@ -15,7 +15,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'George Taschina | AI Agents & RAG Systems for Your Own Docs',
+      title: 'George Cosmin Taschina — Senior AI & Software Engineer | Production AI Agents, RAG & MCP',
       htmlAttrs: {
         lang: 'en',
       },
@@ -24,21 +24,22 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'I build internal AI assistants that answer from your own documents. RAG systems and agentic workflows delivered in fixed-scope 4-week sprints. 8 years of backend engineering with Node.js, TypeScript, Kubernetes and GCP.'
+          content: 'George Cosmin Taschina — Senior AI & Software Engineer (8 Years Experience). Senior Software Engineer (AI Enablement & Growth) at TryHackMe. Architecting production AI agents, hybrid RAG pipelines, MCP toolchains, and high-conversion distributed systems. Fixed-scope 4-week AI sprints & B2B technical advisory (Piedmont, Italy & Remote EU/UK/US).'
         },
-        { name: 'author', content: 'George Taschina' },
-        { name: 'keywords', content: 'George Taschina, RAG engineer, AI agent developer, agentic workflows, internal knowledge assistant, LLMOps, Node.js, TypeScript, NestJS, Kubernetes, Cloud Architect' },
+        { name: 'author', content: 'George Cosmin Taschina' },
+        { name: 'keywords', content: 'George Cosmin Taschina, George Taschina, Senior AI Engineer, Production RAG, Model Context Protocol, MCP Architecture, AI Agents, TryHackMe, Conversion Engineering, AI Enablement, TypeScript, NestJS, Python, PydanticAI, Kubernetes, GCP, B2B AI Consultant Italy, Voucher Digitalizzazione PMI Piemonte' },
         { property: 'og:type', content: 'website' },
         { property: 'og:url', content: 'https://georgetaschina.com' },
-        { property: 'og:title', content: 'George Taschina | AI Agents & RAG Systems for Your Own Docs' },
-        { property: 'og:description', content: 'Internal AI assistants that answer from your own documents, delivered in fixed-scope 4-week sprints.' },
-        { property: 'og:image', content: '/main_title.webp' },
+        { property: 'og:title', content: 'George Cosmin Taschina — Senior AI & Software Engineer | Production AI Agents, RAG & MCP' },
+        { property: 'og:description', content: 'Senior Software Engineer (AI Enablement & Growth) at TryHackMe. 8 years building distributed systems, autonomous MCP/LLM agents, evaluated RAG architectures, and B2B conversion engines.' },
+        { property: 'og:image', content: 'https://georgetaschina.com/main_title.webp' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'George Taschina | AI Agents & RAG Systems for Your Own Docs' },
-        { name: 'twitter:description', content: 'Internal AI assistants that answer from your own documents, delivered in fixed-scope 4-week sprints.' },
-        { name: 'twitter:image', content: '/main_title.webp' },
+        { name: 'twitter:title', content: 'George Cosmin Taschina — Senior AI & Software Engineer | Production AI Agents, RAG & MCP' },
+        { name: 'twitter:description', content: 'Senior Software Engineer (AI Enablement & Growth) at TryHackMe. Production AI agents, hybrid RAG systems, MCP toolchains, and fixed-scope 4-week engineering sprints.' },
+        { name: 'twitter:image', content: 'https://georgetaschina.com/main_title.webp' },
       ],
       link: [
+        { rel: 'canonical', href: 'https://georgetaschina.com/' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },

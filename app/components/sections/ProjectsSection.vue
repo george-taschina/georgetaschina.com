@@ -1,205 +1,231 @@
 <script setup lang="ts">
-import { ExternalLink, Folder, Star } from 'lucide-vue-next'
+import { ExternalLink, Github, Cpu, Layers, ShieldCheck, Sparkles } from 'lucide-vue-next'
 
-const projects = [
+const flagshipCaseStudies = [
   {
-    name: 'Document-to-ADR Pipeline',
-    role: 'RAG / AI Engineering',
+    code: 'CASE STUDY 01 // AUTONOMOUS MARKETPLACE & AI GROWTH',
+    name: 'ChefHub (chefhub.it)',
+    role: 'Co-Founder & Lead Systems Architect',
+    impact: 'Autonomous AI Outreach + 100+ Programmatic SEO Hubs',
     description:
-      'Event-driven pipeline that ingests Confluence pages and turns them into structured ADRs using Claude, Kafka and Kubernetes.',
-    impact: 'Open source',
-    tech: ['Claude', 'Kafka', 'Kubernetes', 'TypeScript'],
+      'Italy’s private chef marketplace paired with an autonomous AI outreach, lead-qualification, and programmatic customer acquisition engine — architected end-to-end from market validation to cloud production.',
     highlights: [
-      'Document ingestion grounded in real enterprise content',
-      'Event-driven, deployed on Kubernetes',
-      'The retrieval spine behind the live assistant demo',
+      'Engineered an autonomous AI lead-qualification and multi-channel outreach pipeline that automates partner onboarding and client matching.',
+      'Architected NestJS, Nuxt, and PostgreSQL infrastructure on Google Cloud Run with 100+ programmatic SEO city hubs (>85% Lighthouse performance).',
+      'Full lifecycle ownership across product architecture, payment/booking flows, and conversion telemetry.',
     ],
-    link: 'https://github.com/george-taschina/confluence-document-parser',
-    featured: true,
-  },
-  {
-    name: 'ChefHub',
-    role: 'Cofounder & Lead Developer',
-    description: "Italy's premier culinary professional marketplace. Cofounded and entirely built from market research to production.",
-    impact: '80%+ Lighthouse',
-    tech: ['NestJS', 'Nuxt.js', 'PostgreSQL', 'GCP'],
-    highlights: [
-      '100+ SEO-optimized city pages',
-      '60% faster bug resolution',
-      'Full-stack ownership',
-    ],
+    tech: ['NestJS', 'Nuxt', 'TypeScript', 'PostgreSQL', 'AI Agents', 'GCP Cloud Run'],
     link: 'https://chefhub.it/',
-    featured: true,
+    linkLabel: 'Visit chefhub.it',
   },
   {
-    name: 'Fleequid Marketplace',
+    code: 'CASE STUDY 02 // AI ENGINEERING & EVALUATION HARNESSES',
+    name: 'Production RAG, MCP & Agentic Harnesses',
+    role: 'AI Systems Architect',
+    impact: 'Hybrid Search + CI Evaluation Suites + Local GPU Inference',
+    description:
+      'Enterprise-grade multi-agent orchestration, hybrid vector + lexical RAG pipelines, Model Context Protocol (MCP) servers, and event-driven Confluence-to-ADR ingestion architectures.',
+    highlights: [
+      'Event-driven document ingestion pipeline converting unstructured Confluence estates into structured ADRs via Claude, Kafka, and Kubernetes.',
+      'Deterministic & LLM-as-a-judge evaluation suites instrumented with OpenTelemetry, Logfire, and Grafana observability.',
+      'Dual-deployment support across cloud foundation models and private local GPU inference (Qwen3 / Ollama).',
+    ],
+    tech: ['PydanticAI', 'MCP', 'Claude API', 'Hybrid RAG', 'Kafka', 'Kubernetes', 'OpenTelemetry', 'Qwen3 / Ollama'],
+    link: 'https://github.com/george-taschina/confluence-document-parser',
+    linkLabel: 'Inspect GitHub Architecture',
+    isRepo: true,
+  },
+  {
+    code: 'CASE STUDY 03 // B2B MARKETPLACE & CONVERSION ARCHITECTURE',
+    name: 'Fleequid B2B Auction & Warranty Engine',
     role: 'Senior Software Engineer',
-    description: 'B2B commercial vehicle marketplace with complex auction systems, payment integrations, and warranty engines.',
-    impact: '+30% Conversions',
-    tech: ['NestJS', 'Nuxt.js', 'PostgreSQL', 'Microservices'],
+    impact: '+20–30% Conversion Rate Increase',
+    description:
+      'Core transaction, auction, and multi-dimensional warranty architecture for a European B2B commercial vehicle marketplace processing high-value cross-border vehicle sales.',
     highlights: [
-      'Multi-dimensional warranty eligibility engine',
-      'Offline sales workflow increasing conversions',
-      'Domain-driven design architecture',
+      'Designed and shipped a unified offline-to-online sales and order execution workflow that lifted B2B conversion rates by 20–30%.',
+      'Architected a multi-dimensional vehicle warranty eligibility and pricing rules engine using Domain-Driven Design.',
+      'Integrated real-time auction state machines and high-value B2B payment orchestration.',
     ],
-    featured: true,
+    tech: ['NestJS', 'TypeScript', 'PostgreSQL', 'Nuxt.js', 'Next.js', 'DDD', 'Microservices'],
   },
   {
-    name: 'Rivelo Platform Migration',
+    code: 'CASE STUDY 04 // CLOUD TRANSFORMATION & HIGH AVAILABILITY',
+    name: 'Rivelo Zero-Downtime Cloud Migration',
     role: 'Technology Manager',
-    description: 'Led complete cloud migration from on-premises/hybrid AWS-Azure to GCP Kubernetes microservices.',
-    impact: '0 Downtime',
-    tech: ['GCP', 'Kubernetes', 'Microservices', 'Kafka'],
+    impact: 'Zero-Downtime Migration to GCP Kubernetes',
+    description:
+      'Complete architectural modernization of a legacy on-premises and hybrid infrastructure into an event-driven Google Cloud Kubernetes (GKE) microservices platform.',
     highlights: [
-      'Zero-downtime migration',
-      'Cloud-native architecture redesign',
-      'Team mentorship and leadership',
+      'Executed phased strangler-fig migration to GKE Kubernetes and Apache Kafka with zero service interruption to enterprise customers.',
+      'Standardized container orchestration, automated CI/CD release gates, and distributed service monitoring.',
+      'Led and mentored the engineering team through the transition to cloud-native operational practices.',
     ],
-    featured: true,
-  },
-  {
-    name: 'Facile.it Partner',
-    role: 'Full Stack Developer',
-    description: 'SaaS service for insurance brokers built with functional programming paradigms.',
-    tech: ['NestJS', 'fp-ts', 'React', 'MongoDB', 'GCP'],
-    highlights: [
-      'Functional programming with fp-ts',
-      'Comprehensive test coverage',
-      'Agile/Kanban workflows',
-    ],
-  },
-  {
-    name: 'WiFi Italia',
-    role: 'React Native Engineer',
-    description: 'Government project providing free WiFi across Italian public spaces.',
-    tech: ['React Native', 'iOS', 'Android'],
-    highlights: [
-      'Resolved critical iOS build failures',
-      'Unblocked entire development team',
-      'Government-scale application',
-    ],
-  },
-  {
-    name: 'Hiwo Platform',
-    role: 'Backend Developer',
-    description: 'Event professional network connecting organizers with service providers.',
-    tech: ['Fastify', 'TypeScript', 'MongoDB', 'GCP'],
-    highlights: [
-      'Scalable API architecture',
-      'GCP cloud migration',
-      'Automated testing pipelines',
-    ],
+    tech: ['GCP', 'Kubernetes (GKE)', 'Kafka', 'Microservices', 'C#', 'Docker', 'CI/CD'],
   },
 ]
 
-const featuredProjects = projects.filter(p => p.featured)
-const otherProjects = projects.filter(p => !p.featured)
+const additionalSystems = [
+  {
+    name: 'Facile.it Partner SaaS',
+    role: 'Full Stack Engineer',
+    metric: 'Functional TypeScript (fp-ts)',
+    description:
+      'Mission-critical SaaS platform for Italian insurance and financial brokers engineered with strict functional programming patterns (fp-ts), NestJS, React, and comprehensive E2E test suites.',
+    tech: ['NestJS', 'fp-ts', 'React', 'TypeScript', 'MongoDB', 'GCP'],
+  },
+  {
+    name: 'WiFi Italia (National Public Infrastructure)',
+    role: 'React Native Engineer',
+    metric: 'National-Scale Mobile App',
+    description:
+      'Resolved critical iOS/Android native build and signing bottlenecks for Italy’s national public WiFi mobile application, unblocking release pipelines across the engineering organization.',
+    tech: ['React Native', 'iOS', 'Android', 'Mobile CI/CD'],
+  },
+  {
+    name: 'Hiwo Event Network Platform',
+    role: 'Backend Architect',
+    metric: 'High-Throughput Fastify APIs',
+    description:
+      'Cloud-native backend architecture and GCP migration for a B2B event industry network, featuring high-throughput Fastify REST APIs and automated integration testing.',
+    tech: ['Fastify', 'TypeScript', 'MongoDB', 'GCP'],
+  },
+]
 </script>
 
 <template>
-  <section id="projects" class="py-24 relative bg-card/30">
+  <section id="projects" class="py-28 relative border-t border-border/60 bg-card/20">
     <div class="container mx-auto px-4">
-      <!-- Section header -->
-      <div class="section-divider mb-16">
-        <span class="font-mono">04. projects.map()</span>
-      </div>
-
       <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          Things I've built
-          <span class="text-muted-foreground font-mono text-lg ml-2">// shipped to prod</span>
-        </h2>
-        <p class="text-muted-foreground mb-12">
-          Not just code — systems that handle real users, real money, and real problems.
-        </p>
+        <!-- Section Eyebrow -->
+        <div class="section-divider mb-12">
+          <span>04 // FLAGSHIP CASE STUDIES &amp; PRODUCTION SYSTEMS</span>
+        </div>
 
-        <!-- Featured projects -->
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <!-- Section Heading -->
+        <div class="max-w-3xl mb-16 space-y-4">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12]">
+            Systems engineered for
+            <span class="text-primary">real traffic, real data, and measurable ROI.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            Selected production architectures spanning autonomous AI agents, evaluated RAG pipelines,
+            high-conversion B2B marketplaces, and zero-downtime cloud transformations.
+          </p>
+        </div>
+
+        <!-- Flagship 2x2 Case Study Grid -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-16">
           <div
-            v-for="project in featuredProjects"
-            :key="project.name"
-            class="metric-card hover-lift group"
+            v-for="study in flagshipCaseStudies"
+            :key="study.name"
+            class="arch-panel p-6 sm:p-8 flex flex-col justify-between hover-lift"
           >
-            <!-- Header -->
-            <div class="flex items-start justify-between mb-4">
-              <Folder class="w-10 h-10 text-primary" />
-              <div class="flex items-center gap-2">
-                <Star class="w-4 h-4 text-accent" />
+            <div>
+              <!-- Top Metadata Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-border/70">
+                <span class="text-[11px] font-mono text-primary uppercase tracking-wider">
+                  {{ study.code }}
+                </span>
                 <a
-                  v-if="project.link"
-                  :href="project.link"
+                  v-if="study.link"
+                  :href="study.link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-muted-foreground hover:text-primary transition-colors"
+                  class="inline-flex items-center gap-1.5 text-xs font-mono text-foreground hover:text-primary transition-colors"
                 >
-                  <ExternalLink class="w-5 h-5" />
+                  <Github v-if="study.isRepo" class="w-3.5 h-3.5 text-primary" />
+                  <span>{{ study.linkLabel }}</span>
+                  <ExternalLink class="w-3.5 h-3.5 text-primary" />
                 </a>
               </div>
+
+              <!-- Title & Role -->
+              <div class="mb-4">
+                <h3 class="text-2xl font-bold text-foreground">
+                  {{ study.name }}
+                </h3>
+                <p class="text-xs font-mono text-accent mt-1">
+                  {{ study.role }}
+                </p>
+              </div>
+
+              <!-- Impact Callout Badge -->
+              <div class="mb-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 border border-primary/25 text-xs font-mono font-medium text-primary">
+                  <Sparkles class="w-3.5 h-3.5" />
+                  <span>{{ study.impact }}</span>
+                </div>
+              </div>
+
+              <!-- Executive Summary -->
+              <p class="text-sm text-muted-foreground leading-relaxed mb-5">
+                {{ study.description }}
+              </p>
+
+              <!-- Architectural Highlights -->
+              <ul class="space-y-2.5 mb-6">
+                <li
+                  v-for="highlight in study.highlights"
+                  :key="highlight"
+                  class="text-xs sm:text-sm text-secondary-foreground/90 flex items-start gap-2.5 leading-relaxed"
+                >
+                  <span class="text-primary font-mono mt-0.5">→</span>
+                  <span>{{ highlight }}</span>
+                </li>
+              </ul>
             </div>
 
-            <!-- Title and role -->
-            <h3 class="text-xl font-bold mb-1 group-hover:text-primary transition-colors">
-              {{ project.name }}
-            </h3>
-            <p class="text-sm text-primary font-mono mb-3">{{ project.role }}</p>
-
-            <!-- Impact badge -->
-            <div v-if="project.impact" class="mb-4">
-              <span class="inline-flex items-center px-3 py-1 text-sm font-mono rounded-full bg-primary/10 text-primary border border-primary/20">
-                {{ project.impact }}
-              </span>
-            </div>
-
-            <!-- Description -->
-            <p class="text-sm text-muted-foreground mb-4">
-              {{ project.description }}
-            </p>
-
-            <!-- Highlights -->
-            <ul class="space-y-1 mb-4">
-              <li
-                v-for="highlight in project.highlights"
-                :key="highlight"
-                class="text-xs text-muted-foreground flex items-start gap-2"
-              >
-                <span class="text-primary">→</span>
-                {{ highlight }}
-              </li>
-            </ul>
-
-            <!-- Tech -->
-            <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-border">
+            <!-- Tech Stack Footer -->
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-border/70">
               <span
-                v-for="tech in project.tech"
+                v-for="tech in study.tech"
                 :key="tech"
-                class="text-xs font-mono text-muted-foreground"
-              >{{ tech }}</span>
+                class="tech-tag"
+              >
+                {{ tech }}
+              </span>
             </div>
           </div>
         </div>
 
-        <!-- Other projects -->
-        <div class="mt-16">
-          <h3 class="text-xl font-bold mb-6 font-mono text-muted-foreground">
-            // other notable work
-          </h3>
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Additional Production Deliveries -->
+        <div class="pt-8 border-t border-border/60">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-xs font-mono uppercase tracking-[0.16em] text-primary">
+              ADDITIONAL ENTERPRISE &amp; PUBLIC-SECTOR DELIVERIES
+            </h3>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
             <div
-              v-for="project in otherProjects"
+              v-for="project in additionalSystems"
               :key="project.name"
-              class="p-4 border border-border rounded-lg hover:border-primary/50 transition-colors"
+              class="p-6 rounded-xl bg-card/70 border border-border hover:border-primary/40 transition-colors flex flex-col justify-between"
             >
-              <div class="flex items-start justify-between mb-2">
-                <h4 class="font-bold">{{ project.name }}</h4>
-                <span class="text-xs text-primary font-mono">{{ project.role }}</span>
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-mono text-primary">{{ project.role }}</span>
+                  <span class="text-[11px] font-mono text-muted-foreground bg-secondary/60 px-2 py-0.5 rounded border border-border">
+                    {{ project.metric }}
+                  </span>
+                </div>
+                <h4 class="text-lg font-bold text-foreground mb-2">
+                  {{ project.name }}
+                </h4>
+                <p class="text-xs text-muted-foreground leading-relaxed mb-4">
+                  {{ project.description }}
+                </p>
               </div>
-              <p class="text-sm text-muted-foreground mb-3">{{ project.description }}</p>
-              <div class="flex flex-wrap gap-2">
+
+              <div class="flex flex-wrap gap-1.5 pt-3 border-t border-border/60">
                 <span
-                  v-for="tech in project.tech.slice(0, 4)"
+                  v-for="tech in project.tech"
                   :key="tech"
-                  class="text-xs font-mono text-muted-foreground"
-                >{{ tech }}</span>
+                  class="px-2 py-0.5 text-[11px] font-mono rounded bg-secondary/40 text-muted-foreground border border-border/70"
+                >
+                  {{ tech }}
+                </span>
               </div>
             </div>
           </div>

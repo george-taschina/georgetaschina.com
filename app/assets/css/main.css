@@ -4,43 +4,36 @@
 
 @layer base {
   :root {
-    /* Dark terminal-inspired palette */
-    --background: 220 20% 4%;
-    --foreground: 60 10% 90%;
-    --card: 220 20% 7%;
-    --card-foreground: 60 10% 90%;
-    --popover: 220 20% 7%;
-    --popover-foreground: 60 10% 90%;
+    /* Refined Executive Dark Engineering Palette (Obsidian, Slate, Emerald & Warm Amber) */
+    --background: 224 24% 4%;
+    --foreground: 210 20% 96%;
+    --card: 224 22% 6.5%;
+    --card-foreground: 210 20% 96%;
+    --popover: 224 22% 6.5%;
+    --popover-foreground: 210 20% 96%;
 
-    /* Signature green - like terminal success */
-    --primary: 142 70% 45%;
-    --primary-foreground: 220 20% 4%;
+    /* Executive Precision Emerald */
+    --primary: 152 68% 46%;
+    --primary-foreground: 224 24% 4%;
 
-    /* Secondary muted */
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 60 10% 80%;
+    /* Architectural Slate */
+    --secondary: 222 18% 12%;
+    --secondary-foreground: 210 15% 86%;
 
-    --muted: 220 15% 12%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 222 18% 10%;
+    --muted-foreground: 218 12% 58%;
 
-    /* Accent - amber for highlights */
-    --accent: 38 90% 55%;
-    --accent-foreground: 220 20% 4%;
+    /* Highlight Warm Amber */
+    --accent: 38 92% 56%;
+    --accent-foreground: 224 24% 4%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 60 10% 90%;
+    --destructive-foreground: 210 20% 96%;
 
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 142 70% 45%;
-    --radius: 0.5rem;
-
-    /* Code colors */
-    --code-comment: 220 10% 45%;
-    --code-keyword: 280 80% 65%;
-    --code-string: 142 70% 50%;
-    --code-function: 38 90% 60%;
-    --code-number: 200 80% 60%;
+    --border: 222 16% 14%;
+    --input: 222 16% 14%;
+    --ring: 152 68% 46%;
+    --radius: 0.625rem;
   }
 }
 
@@ -51,157 +44,75 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "liga" 1, "calt" 1;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "liga" 1, "calt" 1;
   }
 
   html {
     scroll-behavior: smooth;
   }
 
-  /* Custom selection color */
   ::selection {
-    @apply bg-primary/30 text-foreground;
+    @apply bg-primary/25 text-foreground;
   }
 }
 
 @layer components {
-  /* Terminal window styling */
-  .terminal-window {
-    @apply bg-card rounded-lg border border-border overflow-hidden;
+  /* Executive Architecture Panel */
+  .arch-panel {
+    @apply bg-card/90 backdrop-blur-sm rounded-xl border border-border overflow-hidden shadow-2xl shadow-black/40;
   }
 
-  .terminal-header {
-    @apply flex items-center gap-2 px-4 py-3 bg-secondary/50 border-b border-border;
+  .arch-panel-header {
+    @apply flex items-center justify-between px-5 py-3.5 bg-secondary/40 border-b border-border;
   }
 
-  .terminal-dot {
-    @apply w-3 h-3 rounded-full;
+  /* Subtle Architectural Grid Background */
+  .arch-grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 
-  .terminal-body {
-    @apply p-6 font-mono text-sm;
-  }
-
-  /* Code syntax highlighting */
-  .code-comment { color: hsl(var(--code-comment)); }
-  .code-keyword { color: hsl(var(--code-keyword)); }
-  .code-string { color: hsl(var(--code-string)); }
-  .code-function { color: hsl(var(--code-function)); }
-  .code-number { color: hsl(var(--code-number)); }
-  .code-property { color: hsl(var(--primary)); }
-
-  /* Typing cursor animation */
-  .cursor {
-    @apply inline-block w-2 h-5 bg-primary ml-1;
-    animation: blink 1s step-end infinite;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-
-  /* Glowing text effect */
-  .glow-text {
-    text-shadow: 0 0 20px hsl(var(--primary) / 0.5),
-                 0 0 40px hsl(var(--primary) / 0.3);
-  }
-
-  /* Metric card */
+  /* Executive Card with Left Accent Bar */
   .metric-card {
-    @apply relative overflow-hidden bg-card border border-border rounded-lg p-6;
+    @apply relative overflow-hidden bg-card/80 border border-border rounded-xl p-6 transition-all duration-300;
   }
 
   .metric-card::before {
     content: '';
-    @apply absolute top-0 left-0 w-1 h-full bg-primary;
+    @apply absolute top-0 left-0 w-1 h-full bg-primary/80;
   }
 
-  /* Timeline styling */
-  .timeline-item {
-    @apply relative pl-8 pb-8 border-l-2 border-border last:pb-0;
-  }
-
-  .timeline-item::before {
-    content: '';
-    @apply absolute left-0 top-0 w-4 h-4 -translate-x-1/2 rounded-full bg-primary border-4 border-background;
-  }
-
-  /* Command prompt styling */
-  .prompt {
-    @apply text-primary font-mono;
-  }
-
-  .prompt::before {
-    content: '$ ';
-    @apply text-muted-foreground;
-  }
-
-  /* Tag/Badge styling */
+  /* Technical Specification Pill */
   .tech-tag {
-    @apply inline-flex items-center px-2 py-1 text-xs font-mono rounded border;
-    @apply bg-secondary/50 border-border text-muted-foreground;
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-mono rounded-md border;
+    @apply bg-secondary/60 border-border text-secondary-foreground/90;
     @apply hover:border-primary/50 hover:text-primary transition-colors;
   }
 
-  /* Section divider */
-  .section-divider {
-    @apply flex items-center gap-4 text-muted-foreground font-mono text-sm;
+  /* Section Eyebrow Header */
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.18em] text-primary;
   }
 
-  .section-divider::before,
+  .section-divider {
+    @apply flex items-center gap-4 text-muted-foreground font-mono text-xs uppercase tracking-[0.16em];
+  }
+
   .section-divider::after {
     content: '';
     @apply flex-1 h-px bg-border;
   }
 
-  /* Hover card effect */
+  /* Hover Elevation */
   .hover-lift {
     @apply transition-all duration-300;
   }
 
   .hover-lift:hover {
-    @apply -translate-y-1;
-    box-shadow: 0 10px 40px -10px hsl(var(--primary) / 0.2);
-  }
-
-  /* ASCII art style borders */
-  .ascii-border {
-    @apply border border-dashed border-border;
-  }
-
-  /* Status indicator */
-  .status-online {
-    @apply relative;
-  }
-
-  .status-online::before {
-    content: '';
-    @apply absolute -left-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary;
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
-    50% { opacity: 0.5; transform: translateY(-50%) scale(1.2); }
-  }
-
-  /* Scanline effect for retro feel */
-  .scanlines {
-    @apply pointer-events-none fixed inset-0 z-50;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, 0.03) 2px,
-      rgba(0, 0, 0, 0.03) 4px
-    );
-  }
-
-  /* Noise texture overlay */
-  .noise {
-    @apply pointer-events-none fixed inset-0 z-40 opacity-[0.015];
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    @apply -translate-y-0.5 border-primary/40;
+    box-shadow: 0 16px 48px -12px hsl(var(--primary) / 0.14);
   }
 }
 

@@ -1,251 +1,278 @@
 <script setup lang="ts">
-import { GitCommit, ExternalLink } from 'lucide-vue-next'
+import { Briefcase, Award, GraduationCap, MapPin, Calendar } from 'lucide-vue-next'
 
 const experiences = [
   {
-    // TODO: add the stack you actually touch at TryHackMe — left empty rather
-    // than guessed.
-    hash: '9b1e5f2',
-    role: 'Senior Software Engineer',
+    role: 'Senior Software Engineer — AI Enablement & Growth',
     company: 'TryHackMe',
-    location: 'Remote',
-    period: '2025 - Present',
-    type: 'current',
-    impact: 'Experiments & AI tooling',
-    description: 'Senior engineer building a cybersecurity learning platform',
+    location: 'Remote (UK / Global)',
+    period: 'Mar 2026 – Present',
+    current: true,
+    impact: 'Internal AI Software Factories & Global Conversion Experiments',
+    summary:
+      'Dual mandate across AI Enablement and Growth Engineering for one of the world’s largest cybersecurity training platforms, serving millions of global learners.',
     highlights: [
-      'Running paywall experiments end-to-end: hypothesis, rollout, measurement',
-      'Driving AI adoption across the engineering team — tooling and workflows developers actually use',
-      'Automating recurring engineering workflows to remove manual toil',
-      'Collaborating daily with an international, remote-first team across time zones',
+      'AI Enablement: Architecting internal software factories, Model Context Protocol (MCP) toolchains, and autonomous LLM agents that accelerate engineering delivery and automate complex internal operational workflows.',
+      'Growth & Monetization: Designing, shipping, and analyzing high-velocity free-to-paid conversion, paywall, and payment behavior A/B experiments across millions of active users.',
+      'Driving engineering-wide AI adoption through standardized evaluation harnesses, context pipelines, and reproducible agentic tooling.',
     ],
-    tech: [],
+    tech: ['TypeScript', 'AI Agents', 'Model Context Protocol (MCP)', 'LLM Evaluation', 'A/B Experimentation', 'Growth Engineering', 'Full-Stack Architecture'],
   },
   {
-    hash: 'a7f3d2e',
     role: 'Senior Software Engineer',
     company: 'Fleequid',
-    location: 'Remote',
-    period: 'Mar 2025 - 2026',
-    type: 'feat',
-    impact: '+30% conversion rate',
-    description: 'Architecting backend solutions for B2B commercial vehicle marketplace',
+    location: 'Remote (Italy / EU)',
+    period: 'Mar 2025 – Mar 2026',
+    current: false,
+    impact: '+20–30% Conversion Rate Uplift',
+    summary:
+      'Led core backend and full-stack architecture for a high-value B2B commercial vehicle marketplace handling international auctions, warranty engines, and complex escrow/payment flows.',
     highlights: [
-      'Designed and launched new sales channel increasing conversions by 30%',
-      'Lead architectural decisions in Agile environment',
-      'Built complex auction systems and payment integrations',
+      'Architected and shipped an integrated offline sales and order workflow that increased platform conversion rates by 20–30%.',
+      'Designed a multi-dimensional warranty eligibility and pricing engine alongside real-time B2B auction and payment integrations.',
+      'Guided domain-driven architectural decisions across NestJS microservices, PostgreSQL, and Nuxt/Next.js applications.',
     ],
-    tech: ['NestJS', 'TypeScript', 'PostgreSQL', 'Nuxt.js'],
+    tech: ['NestJS', 'TypeScript', 'PostgreSQL', 'Nuxt.js', 'Next.js', 'Domain-Driven Design'],
   },
   {
-    hash: 'b9c4e1a',
-    role: 'Full Stack Developer',
+    role: 'Full Stack Engineer',
     company: 'Facile.it',
-    location: 'Remote',
-    period: 'Jul 2024 - Mar 2025',
-    type: 'feat',
-    impact: 'Functional programming mastery',
-    description: 'Building scalable REST APIs with TypeScript and fp-ts',
+    location: 'Remote (Milan, Italy)',
+    period: 'Jul 2024 – Mar 2025',
+    current: false,
+    impact: 'Mission-Critical Insurance & Finance Systems',
+    summary:
+      'Engineered high-traffic insurance and financial comparison web applications and partner SaaS platforms for Italy’s leading consumer finance marketplace.',
     highlights: [
-      'Designed REST APIs using functional programming with fp-ts',
-      'Implemented comprehensive testing (unit, integration, E2E)',
-      'NestJS backend + React/Tailwind frontend',
+      'Built resilient, strictly-typed REST APIs and domain services in TypeScript using functional programming paradigms (fp-ts) and NestJS.',
+      'Maintained rigorous quality gates through comprehensive unit, integration, and automated end-to-end test suites.',
+      'Delivered responsive React and Tailwind CSS interfaces integrated with distributed backend services on GCP.',
     ],
-    tech: ['NestJS', 'fp-ts', 'React', 'TypeScript', 'MongoDB'],
+    tech: ['TypeScript', 'fp-ts', 'NestJS', 'React', 'MongoDB', 'GCP', 'Automated Testing'],
   },
   {
-    hash: 'c2d8f3b',
-    role: 'Backend Developer & Cloud Architect',
+    role: 'Backend Engineer & Cloud Architect',
     company: 'Wezard',
     location: 'Turin & Remote',
-    period: 'Oct 2023 - Jul 2024',
-    type: 'feat',
-    impact: 'Cloud-native solutions',
-    description: 'Architecting RESTful APIs and cloud infrastructure',
+    period: 'Oct 2023 – Jul 2024',
+    current: false,
+    impact: 'Multi-Cloud Native Architecture (GCP & AWS)',
+    summary:
+      'Owned end-to-end backend architecture and cloud infrastructure delivery for enterprise digital products from system design through production operations.',
     highlights: [
-      'Designed cloud-native solutions on GCP and AWS',
-      'Owned complete project lifecycle from requirements to deployment',
-      'Implemented infrastructure as code and automated pipelines',
+      'Designed and deployed scalable cloud-native microservices and event-driven APIs on Google Cloud Platform and AWS.',
+      'Implemented containerized CI/CD pipelines, infrastructure-as-code standards, and automated observability.',
+      'Led technical discovery and architectural specification directly with client stakeholders.',
     ],
-    tech: ['Node.js', 'TypeScript', 'GCP', 'AWS', 'MongoDB'],
+    tech: ['Node.js', 'TypeScript', 'Fastify', 'GCP', 'AWS', 'MongoDB', 'Docker'],
   },
   {
-    hash: 'd5e9a4c',
     role: 'Technology Manager',
     company: 'Rivelo',
     location: 'Alessandria, Italy',
-    period: 'Jan 2022 - Oct 2023',
-    type: 'refactor',
-    impact: 'Zero-downtime migration',
-    description: 'Led complete cloud migration to GCP Kubernetes microservices',
+    period: 'Jan 2022 – Oct 2023',
+    current: false,
+    impact: 'Zero-Downtime Migration to GCP Kubernetes',
+    summary:
+      'Directed technical strategy, cloud transformation, and engineering team mentorship, modernizing legacy on-premises infrastructure into a cloud-native platform.',
     highlights: [
-      'Migrated on-premises to GCP Kubernetes with zero downtime',
-      'Designed scalable cloud-native architecture',
-      'Mentored development team and drove technical innovation',
+      'Architected and executed a complete migration from on-premises systems to GCP Kubernetes (GKE) microservices and Kafka with zero production downtime.',
+      'Established modern CI/CD workflows, service boundaries, and distributed telemetry across C#, PHP, and Node.js workloads.',
+      'Mentored the engineering team, elevating code review standards, architectural documentation, and delivery predictability.',
     ],
-    tech: ['GCP', 'Kubernetes', 'Microservices', 'C#', 'Kafka'],
+    tech: ['GCP', 'Kubernetes (GKE)', 'Kafka', 'Microservices', 'C#', 'PHP', 'Technical Leadership'],
   },
   {
-    hash: 'e1f7b5d',
-    role: 'React Native Engineer',
-    company: 'Nextar',
-    location: 'Remote',
-    period: 'Jul 2022 - Jan 2023',
-    type: 'fix',
-    impact: 'Unblocked entire team',
-    description: 'Resolved critical build issues blocking mobile deployment',
+    role: 'Full-Stack & Mobile Software Engineer',
+    company: 'Nextar • IdeaEncode • B4web',
+    location: 'Alessandria, Italy & Remote',
+    period: 'Jan 2019 – Jan 2023',
+    current: false,
+    impact: 'Developer → Technical Lead Progression',
+    summary:
+      'Four years of foundational full-stack web and cross-platform mobile engineering across commercial platforms and national-scale public applications.',
     highlights: [
-      'Fixed critical build configuration blocking entire development team',
-      'Diagnosed complex build errors under tight deadlines',
-      'Implemented new features exceeding client expectations',
+      'Nextar (2022–2023): Resolved critical iOS/Android React Native build and deployment bottlenecks on government-scale mobile software (WiFi Italia), unblocking the engineering organization.',
+      'IdeaEncode (2021–2022): Held complete technical ownership of full-stack Laravel, Vue.js, and relational database architectures.',
+      'B4web (2019–2021): Progressed rapidly from junior developer to technical lead, delivering dozens of production web applications and mentoring junior engineers.',
     ],
-    tech: ['React Native', 'iOS', 'Build Systems'],
-  },
-  {
-    hash: 'f3a2c6e',
-    role: 'Full Stack Developer',
-    company: 'IdeaEncode',
-    location: 'Remote',
-    period: 'Apr 2021 - Jan 2022',
-    type: 'feat',
-    description: 'Full ownership of Laravel/Vue.js solutions',
-    highlights: [
-      'Developed full-stack solutions with complete ownership',
-      'Designed database schemas and ORM patterns',
-      'Architected on-premises software systems',
-    ],
-    tech: ['Laravel', 'Vue.js', 'MySQL', 'PHP'],
-  },
-  {
-    hash: 'g7d4e8f',
-    role: 'Full Stack Developer',
-    company: 'B4web',
-    location: 'Alessandria, Italy',
-    period: 'Jan 2019 - Apr 2021',
-    type: 'init',
-    impact: 'Junior → Senior',
-    description: 'Growth from junior to senior developer',
-    highlights: [
-      'Progressed from junior to senior developer',
-      'Delivered multiple web applications',
-      'Took on project management and mentoring responsibilities',
-    ],
-    tech: ['PHP', 'Laravel', 'JavaScript', 'MySQL'],
+    tech: ['React Native', 'Vue.js', 'TypeScript', 'JavaScript', 'Laravel', 'PHP', 'MySQL'],
   },
 ]
 
-const getCommitTypeColor = (type: string) => {
-  switch (type) {
-    case 'current': return 'text-primary'
-    case 'feat': return 'text-green-400'
-    case 'fix': return 'text-yellow-400'
-    case 'refactor': return 'text-blue-400'
-    case 'init': return 'text-purple-400'
-    default: return 'text-muted-foreground'
-  }
-}
+const credentials = [
+  {
+    type: 'Executive Specialization',
+    icon: Award,
+    title: 'AI Engineering Buildcamp: From RAG to Agents',
+    institution: 'Maven • Instructed by Alexey Grigorev',
+    period: 'Nov 2026',
+    details:
+      'Production RAG architectures, PydanticAI & OpenAI/Claude Agents SDK, custom Model Context Protocol (MCP) servers, systematic LLM evaluation harnesses, and OpenTelemetry / Grafana / Logfire observability.',
+  },
+  {
+    type: 'Academic Foundation',
+    icon: GraduationCap,
+    title: 'Computer Science Studies (B.Sc. Coursework)',
+    institution: 'University of Genoa (Università degli Studi di Genova)',
+    period: '2019 – 2023',
+    details:
+      'Algorithms and data structures, distributed systems, software engineering methodology, relational databases, and computer networks — completed alongside full-time software engineering roles.',
+  },
+]
 </script>
 
 <template>
-  <section id="experience" class="py-24 relative">
+  <section id="experience" class="py-28 relative border-t border-border/60">
     <div class="container mx-auto px-4">
-      <!-- Section header -->
-      <div class="section-divider mb-16">
-        <span class="font-mono">03. git log --oneline</span>
-      </div>
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Eyebrow -->
+        <div class="section-divider mb-12">
+          <span>03 // EXECUTIVE CAREER TRACK RECORD (2019 – 2026)</span>
+        </div>
 
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          Experience
-          <span class="text-muted-foreground font-mono text-lg ml-2">// career.commits</span>
-        </h2>
-        <p class="text-muted-foreground mb-12">
-          <span class="font-mono text-primary">8+ years</span> of shipping code that matters.
-          Here's the changelog.
-        </p>
+        <!-- Section Heading -->
+        <div class="max-w-3xl mb-16 space-y-4">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12]">
+            Eight years shipping
+            <span class="text-primary">mission-critical systems.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            From leading zero-downtime cloud migrations and architecting high-conversion B2B marketplaces,
+            to building internal AI software factories and running global growth experiments at TryHackMe.
+          </p>
+        </div>
 
-        <!-- Timeline -->
-        <div class="space-y-1">
+        <!-- Career Timeline -->
+        <div class="space-y-6">
           <div
-            v-for="(exp, index) in experiences"
-            :key="exp.hash"
-            class="group"
+            v-for="exp in experiences"
+            :key="`${exp.company}-${exp.period}`"
+            class="arch-panel p-6 sm:p-8 transition-all duration-300"
+            :class="exp.current ? 'border-primary/50 ring-1 ring-primary/20' : 'hover:border-primary/30'"
           >
-            <!-- Git log style header -->
-            <div
-              class="flex items-start gap-4 p-4 rounded-lg hover:bg-card transition-colors cursor-pointer"
-              @click="exp.expanded = !exp.expanded"
-            >
-              <!-- Commit icon -->
-              <div class="flex-shrink-0 mt-1">
-                <GitCommit class="w-5 h-5 text-muted-foreground" />
+            <div class="grid lg:grid-cols-12 gap-6">
+              <!-- Left Column: Role Metadata (4 cols) -->
+              <div class="lg:col-span-4 space-y-3 lg:border-r lg:border-border/70 lg:pr-6">
+                <div class="flex items-center gap-2">
+                  <span
+                    v-if="exp.current"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-primary/15 text-primary border border-primary/30"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                    CURRENT ROLE
+                  </span>
+                  <span
+                    v-else
+                    class="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground"
+                  >
+                    <Calendar class="w-3.5 h-3.5 text-primary/80" />
+                    {{ exp.period }}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="text-xl font-bold text-foreground">
+                    {{ exp.company }}
+                  </h3>
+                  <p class="text-sm font-semibold text-primary mt-0.5">
+                    {{ exp.role }}
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-1 text-xs font-mono text-muted-foreground pt-1">
+                  <div v-if="exp.current" class="flex items-center gap-1.5">
+                    <Calendar class="w-3.5 h-3.5 text-primary/80" />
+                    <span>{{ exp.period }}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <MapPin class="w-3.5 h-3.5 text-primary/80" />
+                    <span>{{ exp.location }}</span>
+                  </div>
+                </div>
+
+                <div v-if="exp.impact" class="pt-2">
+                  <div class="inline-flex items-center px-3 py-1.5 text-xs font-mono rounded-lg bg-secondary/70 text-foreground border border-border">
+                    {{ exp.impact }}
+                  </div>
+                </div>
               </div>
 
-              <!-- Commit info -->
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="font-mono text-sm text-accent">{{ exp.hash }}</span>
-                  <span :class="['font-mono text-sm', getCommitTypeColor(exp.type)]">
-                    ({{ exp.type }})
-                  </span>
-                  <span class="text-foreground font-medium">{{ exp.role }}</span>
+              <!-- Right Column: Impact & Technical Execution (8 cols) -->
+              <div class="lg:col-span-8 flex flex-col justify-between space-y-5">
+                <div class="space-y-4">
+                  <p class="text-sm sm:text-base text-foreground/90 font-medium leading-relaxed">
+                    {{ exp.summary }}
+                  </p>
+
+                  <ul class="space-y-2.5">
+                    <li
+                      v-for="highlight in exp.highlights"
+                      :key="highlight"
+                      class="text-xs sm:text-sm text-muted-foreground flex items-start gap-2.5 leading-relaxed"
+                    >
+                      <span class="text-primary font-mono mt-0.5">→</span>
+                      <span>{{ highlight }}</span>
+                    </li>
+                  </ul>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span class="text-primary font-medium">{{ exp.company }}</span>
-                  <span class="text-muted-foreground">{{ exp.location }}</span>
-                  <span class="text-muted-foreground font-mono text-xs">{{ exp.period }}</span>
-                </div>
-
-                <!-- Impact badge -->
-                <div v-if="exp.impact" class="mt-2">
-                  <span class="inline-flex items-center px-2 py-1 text-xs font-mono rounded bg-primary/10 text-primary border border-primary/20">
-                    {{ exp.impact }}
-                  </span>
-                </div>
-
-                <!-- Description -->
-                <p class="text-sm text-muted-foreground mt-2">
-                  {{ exp.description }}
-                </p>
-
-                <!-- Highlights -->
-                <ul class="mt-3 space-y-1">
-                  <li
-                    v-for="highlight in exp.highlights"
-                    :key="highlight"
-                    class="text-sm text-muted-foreground flex items-start gap-2"
-                  >
-                    <span class="text-primary mt-1">-</span>
-                    <span>{{ highlight }}</span>
-                  </li>
-                </ul>
-
-                <!-- Tech tags -->
-                <div class="flex flex-wrap gap-2 mt-3">
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-border/60">
                   <span
                     v-for="tech in exp.tech"
                     :key="tech"
                     class="tech-tag"
-                  >{{ tech }}</span>
+                  >
+                    {{ tech }}
+                  </span>
                 </div>
               </div>
             </div>
-
-            <!-- Connector line -->
-            <div
-              v-if="index < experiences.length - 1"
-              class="ml-6 h-4 border-l-2 border-dashed border-border"
-            />
           </div>
         </div>
 
-        <!-- Education note -->
-        <div class="mt-12 p-4 border border-dashed border-border rounded-lg">
-          <p class="font-mono text-sm text-muted-foreground">
-            <span class="text-primary">// education:</span>
-            B.Sc. Computer Science @ University of Genoa (2019-2023)
-          </p>
+        <!-- Certifications & Education Grid -->
+        <div class="mt-16 pt-12 border-t border-border/60">
+          <h3 class="text-xs font-mono uppercase tracking-[0.16em] text-primary mb-6">
+            CERTIFICATIONS &amp; ACADEMIC CREDENTIALS
+          </h3>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div
+              v-for="cred in credentials"
+              :key="cred.title"
+              class="arch-panel p-6 flex flex-col justify-between"
+            >
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-mono text-primary uppercase tracking-wider">
+                    {{ cred.type }}
+                  </span>
+                  <span class="text-xs font-mono text-muted-foreground">
+                    {{ cred.period }}
+                  </span>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="p-2 rounded-lg bg-secondary/70 border border-border shrink-0 mt-0.5">
+                    <component :is="cred.icon" class="w-4 h-4 text-primary" />
+                  </div>
+                  <div>
+                    <h4 class="text-base font-bold text-foreground">
+                      {{ cred.title }}
+                    </h4>
+                    <p class="text-xs font-mono text-accent mt-0.5">
+                      {{ cred.institution }}
+                    </p>
+                  </div>
+                </div>
+
+                <p class="text-xs text-muted-foreground leading-relaxed pt-1">
+                  {{ cred.details }}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -394,7 +394,7 @@ useHead({
         <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/george-taschina" rel="me">GitHub</a></li><li><a href="https://github.com/george-taschina/confluence-document-parser">Confluence parser</a></li><li><a href="#numbers">In figures</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 George Taschina &nbsp; Castellazzo Bormida, Alessandria</span>
+        <span>&copy; 2026 George Taschina &nbsp; Castellazzo Bormida, Alessandria &nbsp; Icons: SVG Logos, Gil Barbara (CC0); marks belong to their owners.</span>
         <div class="socials"></div>
       </div>
     </div>

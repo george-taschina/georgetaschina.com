@@ -1,0 +1,155 @@
+@import "../kit/system.css";
+@import "../kit/ui/cards.css";
+@import "../kit/motion/motion.css";
+@import "../kit/backgrounds/backgrounds.css";
+@import "../kit/layout/layout.css";
+@import "../kit/icons/icon.css";
+
+:root {
+  --p-bg: #111111; --p-surface: #1c1c1c; --p-ink: #f2f2f2; --p-muted: #a3a3a3;
+  --p-accent: #a08672; --p-accent-ink: #111111; --p-action: #a08672; --p-action-ink: #111111;
+  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e0; --p-inv-ink: #111111; --p-inv-muted: #5c5c5c;
+  --p-inv-accent: #a08672; --p-inv-accent-ink: #111111; --p-inv-action: #a08672; --p-inv-action-ink: #111111;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --stat-xl: clamp(56px, 6.4vw, 96px);
+}
+
+  /* the hero's window: the drawn window fills the lit frame and is cut by its foot (x.ai's rising window) */
+  .d-win { background: #fff; color: #16181a; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text);
+           box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 24px 60px -28px rgb(0 0 0 / .45); text-align: left; }
+  .d-win--dark { background: #17191c; color: #eceef0; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(0 0 0 / .07); font-size: 13px; color: #5d6268; }
+  .d-win--dark .d-win__bar { border-color: rgb(255 255 255 / .07); color: #9aa0a6; }
+  .d-win__bar b { font-weight: 500; } .d-win__bar .sp { flex: 1; }
+  .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #dcdfe2; }
+  .d-win--dark .d-win__dots i { background: #3a3e43; }
+  .d-win--dark .d-win__body { grid-template-columns: 250px 1fr; min-height: 420px; }
+  .inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+  .inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #7d8389; font-size: 13px; }
+  .inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+  .inbox .t.is-on { background: rgb(255 255 255 / .07); }
+  .inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-text); font-style: normal; color: #0c0d0f; }
+  .inbox .t b { font-weight: 500; color: #eceef0; } .inbox .t time { color: #7d8389; font-size: 13px; }
+  .inbox .t span { grid-column: 2 / -1; color: #8d9399; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .convo { display: grid; min-width: 0; align-content: start; }
+  .hero__window .d-chat { padding: 14px 18px; gap: 8px; }
+  .hero__window .d-msg--me small { display: none; }
+  .hero__window .d-msg--bot { max-width: 86%; }
+  .hero__window .d-msg--bot small { display: inline; margin: 0 0 0 8px; white-space: nowrap; }
+  .d-msg--bot { background: #22262b; color: #e9ecee; }
+  .acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #f2f2f0; color: #0c0d0f; }
+  .acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+  /* the pause button sits on the lit painterly ground: a dark ring reads on it, a light one does not */
+  .hero__window button:is(.ui-pause, .loop-pause):focus-visible { outline: 3px solid #111111; outline-offset: 2px; background: #f2f2f2; color: #111111; opacity: 1; }
+  @media (max-width: 639px) {
+    .hero--centred .hero__window { min-height: 236px; }
+    .d-win--dark .d-win__body { grid-template-columns: 1fr; min-height: 0; }
+    .inbox { display: none; }
+    .hero__window .d-chat { font-size: 13px; padding: 12px 14px; }
+    .hero__window .d-tool, .hero__window .d-msg--bot small { display: none; }
+    .d-win__bar .sp ~ span { display: none; }
+  }
+  /* the doc fragment: the page keeps its own column, the note sits in the right margin beside it */
+  @media (min-width: 640px) {
+    .app__pane--open .ui-doc { width: 100%; padding-right: 236px; }
+    .app__pane--open .ui-doc__note { width: 212px; }
+  }
+  @media (max-width: 639px) {
+    .app__pane--open .ui-doc { padding-right: 0; }
+    .app__pane--open .ui-doc__note { position: static; width: 100%; margin-top: 10px; opacity: 1; transform: none; }
+  }
+  /* app-frame: the whole recipe from sections-library.md */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* the four feature panels hold one fragment each */
+  #build .panel { --p-h: 320px; }
+  @media (max-width: 639px) { #build .panel { --p-h: 160px; } }
+  /* the statement section: four figures, below the h1, with room for the rolling digits */
+  #numbers .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
+  #numbers .stats .t-stat { font-size: clamp(28px, 2.4vw + 14px, 56px); line-height: 1.05; }
+  #numbers .stats .t-small { max-width: 24ch; color: var(--muted); }
+  #numbers .rows > li { padding-block: var(--s-3); }
+  #numbers > .wrap > .rows { margin-top: var(--s-7); }
+  /* the experience section's stack: one tool a row on a calm solid panel that fills the column */
+  .tools { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 0; padding: 0 var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .tools__row { flex: 1; display: flex; align-items: center; gap: var(--s-4); min-height: 56px; padding-block: var(--s-2); border-bottom: 1px solid var(--line); font-size: var(--t-small); color: var(--ink); }
+  .tools__row:last-child { border-bottom: 0; }
+  .tools__row .ic { height: 32px; width: auto; flex: none; }
+  .tools__col { display: flex; flex-direction: column; min-height: 0; }
+  .tools__col > h3 { margin-bottom: var(--s-4); }
+  .tools__col > .tools { flex: 1; }
+  #experience .rows > li { padding-block: var(--s-3); }
+  @media (max-width: 639px) {
+    .tools__row { min-height: 48px; }
+    .tools { min-height: 548px; }
+  }
+  /* the build section's closing line: the action under the four parts */
+  #build .group > .grid { flex: 1 1 auto; }
+  #build .build__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3) var(--s-6); margin-top: var(--s-6); }
+  #build .build__foot p { margin: 0; color: var(--muted); }
+  /* the secondary button on a dark ground: a visible edge, never grey on grey */
+  html[data-buttons="pill"] .btn--secondary { background: color-mix(in oklab, var(--ink) 17%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 30%, transparent); }
+  html[data-buttons="pill"] .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 18%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 34%, transparent); }
+  #numbers h3, .tools__col > h3 { font: 500 18px/1.35 var(--font-text); letter-spacing: -0.01em; margin: 0 0 var(--s-4); }
+  /* the footer columns are labels, not headings */
+  .closing__links h3 { font: 500 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: var(--muted); margin-bottom: var(--s-4); }
+  /* the closing block: the call on the left, the facts that answer it on the right */
+  .closing__cta .grid { align-items: start; }
+  .closing__cta .close__facts { margin-top: 0; }
+  .closing__cta .close__facts > li { padding-block: var(--s-3); }
+  .closing__cta .close__steps { margin-top: var(--s-6); }
+  .closing__cta .close__steps > li { padding-block: var(--s-2); }
+  /* the footer button: no colour transition to trip a scroll check; it changes fill only */
+  html:not([data-motion="off"]) .btn,
+  html:not([data-motion="off"]) .closing .btn,
+  html:not([data-motion="off"]) .actionbar .btn {
+    transition-property: background-color, border-color, box-shadow, transform;
+  }
+  /* a footer list is a 44px tap target on a phone */
+  @media (max-width: 639px) { .footer__col a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* the app's root div adds no box: the page is header, main and footer on the body */
+#__nuxt { display: contents; }
+
+/* a phone: the bar carries the call, so the nav keeps the logo and the menu */
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  /* the four figures and the certificates fill one screen; the place and stack lines live in the footer */
+  #numbers > .wrap > .rows { display: none; }
+  .build__foot > .link { width: 100%; }
+}
+
+/* one column for every icon, so the tool names start on one line */
+.tools__row .ic { width: 32px; height: 32px; object-fit: contain; }
+
+/* a tablet: the stack sits in two columns under the roles, not in one long list */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #experience .rows > li { padding-block: 7px; }
+  #experience .t-lead { margin-top: var(--s-2); }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); padding-inline: var(--s-4); min-height: 0; }
+  .tools__row { min-height: 52px; border-bottom: 1px solid var(--line); }
+  .tools__row:nth-last-child(-n+2) { border-bottom: 0; }
+}

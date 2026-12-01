@@ -32,3 +32,6 @@ yarn-error.log*
 
 # TypeScript
 *.tsbuildinfo
+
+# taste-skill working data (shots, checkers, waivers)
+.taste-skill/

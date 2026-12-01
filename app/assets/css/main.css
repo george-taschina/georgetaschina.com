@@ -47,10 +47,6 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "liga" 1, "calt" 1;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   ::selection {
     @apply bg-primary/25 text-foreground;
   }

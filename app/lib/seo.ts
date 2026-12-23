@@ -30,7 +30,6 @@ export function buildPersonJsonLd(): Record<string, unknown> {
     sameAs: [
       'https://github.com/george-taschina',
       'https://www.linkedin.com/in/george-taschina/',
-      'https://www.instagram.com/georgee_littlepocket',
       'https://x.com/george_taschina',
       'https://chefhub.it',
     ],

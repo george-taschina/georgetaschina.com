@@ -46,10 +46,10 @@ useHead({
     <SiteHeader :nav="c.nav" :lang="lang" />
     <main id="main" class="page-main">
       <HeroSection :hero="c.hero" />
-      <DndDemo :labels="c.dnd" />
       <WorkStories :work="c.work" />
       <OffDuty :heading="c.offDuty.heading" :items="c.offDuty.items" />
       <Principles :heading="c.principles.heading" :items="c.principles.items" />
+      <DndDemo :labels="c.dnd" />
     </main>
     <SiteFooter :content="c" :lang="lang" />
   </div>

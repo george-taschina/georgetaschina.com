@@ -4,7 +4,7 @@ import { verifyPageHtml, EXPECTED_H1 } from '../scripts/verify-html.mjs'
 
 function goodHtml(lang) {
   const canonical = lang === 'it' ? 'https://georgetaschina.com/' : 'https://georgetaschina.com/en'
-  const ld = JSON.stringify({ '@type': 'Person', sameAs: ['https://www.instagram.com/georgee_littlepocket'] })
+  const ld = JSON.stringify({ '@type': 'Person', sameAs: ['https://github.com/george-taschina'] })
   return `<!DOCTYPE html>
 <html lang="${lang}"><head>
 <title>George Cosmin Taschina</title>
@@ -15,7 +15,7 @@ function goodHtml(lang) {
 <script type="application/ld+json">${ld}</script>
 </head><body>
 <h1 class="display-title">${EXPECTED_H1[lang]}</h1>
-<a href="https://www.instagram.com/georgee_littlepocket">IG</a>
+<a href="https://github.com/george-taschina">GitHub</a>
 <img src="/images/george-portrait.jpg" alt="">
 <img src="/images/chefhub-live.webp" alt="">
 </body></html>`
@@ -67,10 +67,10 @@ test('forbidden old-site strings fail', () => {
   }
 })
 
-test('missing hreflang, canonical or instagram fails', () => {
+test('missing hreflang or canonical fails, and Instagram presence is rejected', () => {
   assert.ok(verifyPageHtml(goodHtml('it').replace(/<link rel="alternate" hreflang="en"[^>]*>/, ''), 'it').length > 0)
   assert.ok(verifyPageHtml(goodHtml('it').replace(/<link rel="canonical"[^>]*>/, ''), 'it').length > 0)
-  assert.ok(verifyPageHtml(goodHtml('it').replaceAll('https://www.instagram.com/georgee_littlepocket', 'https://example.com'), 'it').length > 0)
+  assert.ok(verifyPageHtml(goodHtml('it').replace('</body>', '<a href="https://instagram.com/example">Instagram</a></body>'), 'it').length > 0)
 })
 
 test('wrong-locale canonical fails even if domain matches', () => {

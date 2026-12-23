@@ -214,7 +214,7 @@ try {
     a: document.querySelector('[data-test="dnd-answer"]').textContent,
   })`)
   const h1Text = await evaluate(`document.querySelector('h1').textContent`)
-  ok(h1Text.includes('George. Costruisco'), 'H1 textContent has clean whitespace between greeting and title', h1Text.slice(0, 60))
+  ok(h1Text.includes('George. Ingegnere software dal 2019.'), 'H1 textContent has clean whitespace between greeting and title', h1Text.slice(0, 60))
   const qLang = await evaluate(`document.querySelector('[data-test="dnd-question"]').getAttribute('lang')`)
   ok(qLang === 'en', 'D&D recorded English question has lang="en"', String(qLang))
 
@@ -236,7 +236,7 @@ try {
     noToolsText: document.querySelector('[data-test="dnd-no-tools"]')?.textContent || '',
     a: document.querySelector('[data-test="dnd-answer"]').textContent,
   })`)
-  ok(!off.hasTools && off.noToolsVisible && off.noToolsText.includes('Nessuno strumento') && off.a.includes("I don't have information on that"), 'offtopic preset removes tools and shows no-tools message on IT')
+  ok(!off.hasTools && off.noToolsVisible && off.noToolsText.includes('non riguarda D&D') && off.a.includes("I don't have information on that"), 'offtopic preset removes tools and shows no-tools message on IT')
 
   // Keyboard: focus hurry, Tab -> trap, Enter activates trap
   await evaluate(`document.querySelector('[data-test="preset-hurry"]').focus()`)
@@ -258,7 +258,7 @@ try {
   await navigate(base + '/en')
   await clickSelector('[data-test="preset-offtopic"]')
   const offEn = await evaluate(`document.querySelector('[data-test="dnd-no-tools"]')?.textContent || ''`)
-  ok(offEn.includes('No tools called'), 'offtopic preset shows English no-tools text on /en')
+  ok(offEn.includes('not about D&D'), 'offtopic preset shows English no-tools text on /en')
   await clickSelector('[data-test="preset-hurry"]')
   const hurryEn = await evaluate(`document.querySelector('[data-test="dnd-question"]').textContent`)
   ok(hurryEn.includes('dude next to me'), 'hurry preset works on /en')

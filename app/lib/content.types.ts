@@ -62,9 +62,6 @@ export interface SiteContent {
     primaryCta: string
     secondaryCta: string
     photoAlt: string
-    photoCaption: string
-    igLinkLabel: string
-    igUrl: string
   }
   dnd: {
     heading: string

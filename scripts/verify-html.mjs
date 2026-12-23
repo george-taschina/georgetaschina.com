@@ -1,6 +1,6 @@
 export const EXPECTED_H1 = {
-  it: 'Costruisco agenti AI che sanno quando fermarsi.',
-  en: 'I build AI agents that know when to stop.',
+  it: 'Ingegnere software dal 2019.',
+  en: 'Software engineer since 2019.',
 }
 
 const FORBIDDEN_SUBSTRINGS = [
@@ -29,6 +29,7 @@ const FORBIDDEN_SUBSTRINGS = [
   'chefhub.jpeg',
   'main_title.webp',
   'contact-me.webp',
+  'instagram',
 ]
 
 /**
@@ -74,10 +75,6 @@ export function verifyPageHtml(html, lang) {
     if (!links.some((l) => l.rel === 'alternate' && l.hreflang === hl && l.href === expectedHref)) {
       errors.push(`missing <link rel="alternate" hreflang="${hl}" href="${expectedHref}">`)
     }
-  }
-
-  if (!html.includes('https://www.instagram.com/georgee_littlepocket')) {
-    errors.push('missing Instagram URL')
   }
 
   if (!html.includes('/images/george-portrait.jpg')) {

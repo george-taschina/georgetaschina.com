@@ -10,11 +10,12 @@ test('locale paths are exact', () => {
   assert.equal(SITE_ORIGIN, 'https://georgetaschina.com')
 })
 
-test('Person JSON-LD has social sameAs and no telephone', () => {
+test('Person JSON-LD includes remaining profiles and no telephone or Instagram', () => {
   const obj = buildPersonJsonLd()
   assert.equal(obj['@type'], 'Person')
   assert.ok(!('telephone' in obj))
-  assert.ok(obj.sameAs.includes('https://www.instagram.com/georgee_littlepocket'))
+  assert.ok(obj.sameAs.includes('https://github.com/george-taschina'))
+  assert.ok(!obj.sameAs.some((url) => url.includes('instagram')))
   assert.deepEqual(obj.knowsLanguage, ['it', 'en'])
 })
 

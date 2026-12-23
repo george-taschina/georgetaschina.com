@@ -31,17 +31,13 @@ defineProps<{
               >
             </div>
           </div>
-          <figcaption class="hero-caption">
-            <span class="caption-text">{{ hero.photoCaption }}</span>
-            <a class="link-plain caption-link" :href="hero.igUrl" target="_blank" rel="noopener me">{{ hero.igLinkLabel }}</a>
-          </figcaption>
         </figure>
 
         <div class="hero-body min-w-0">
           <p class="prose-measure hero-lead hero-enter hero-enter-late">{{ hero.lead }}</p>
           <div class="flex flex-wrap items-center gap-6">
             <a class="btn-primary" href="mailto:g.taschina@georgetaschina.com">{{ hero.primaryCta }}</a>
-            <a class="link-plain" href="#dnd-demo">{{ hero.secondaryCta }}</a>
+            <a class="link-plain" href="#work">{{ hero.secondaryCta }}</a>
           </div>
         </div>
       </div>
@@ -100,21 +96,6 @@ defineProps<{
 .portrait-frame {
   transform: rotate(-1.2deg);
   margin: 0;
-}
-
-.hero-caption {
-  margin-top: 14px;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--ink-soft);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-
-.caption-link {
-  font-size: 14px;
 }
 
 /* Tablet portrait (768-1023px): compact side-by-side so lead and CTAs are on the first screen */

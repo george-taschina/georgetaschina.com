@@ -44,7 +44,7 @@ app/
 │   ├── HeroSection.vue             # pinstripes, red accent bar, H1 (with greeting span), portrait, CTAs
 │   ├── DndDemo.vue                 # interactive switcher over 3 recorded benchmark presets
 │   ├── WorkStories.vue             # ChefHub story, TryHackMe + open source, #experience career rows
-│   ├── OffDuty.vue                 # 4 personal blocks: D&D table, food/IG, MerdGatto cat, WoW
+│   ├── OffDuty.vue                 # 4 personal blocks: D&D, food, Prof the cat, WoW
 │   ├── Principles.vue              # 3 hairline principle rows
 │   └── SiteFooter.vue              # dark navy close, two doors (company / human), social links
 ├── lib/
@@ -102,8 +102,9 @@ Content facts and personal boundaries (confirmed by George — `tests/` and `scr
 - Rivelo is **zero-downtime migration to GCP and Kubernetes with no percentage**.
 - Do not publish George's phone number (no phone number field in JSON-LD, no `tel:` links). Contact is email and social DMs.
 - Do not add grant/voucher scheme copy, the local Fresonara sports-club site, or guitar/music mentions — George opted out of these.
-- Approved personal topics on the page: D&D table and local DM copilot on his home GPU (no ports/IPs), food and humour with Instagram link, **MerdGatto (his cat)**, and WoW Shadow Priest.
-- Approved social URLs: Instagram `https://www.instagram.com/georgee_littlepocket`, GitHub `https://github.com/george-taschina`, LinkedIn `https://www.linkedin.com/in/george-taschina/`, X `https://x.com/george_taschina`, ChefHub `https://chefhub.it`.
+- Approved personal topics on the page: D&D and the local DM assistant, food, **Prof (his cat)**, and WoW Shadow Priest.
+- Do not include Instagram links, handles, or references in page copy or metadata.
+- Approved social URLs: GitHub `https://github.com/george-taschina`, LinkedIn `https://www.linkedin.com/in/george-taschina/`, X `https://x.com/george_taschina`, ChefHub `https://chefhub.it`.
 
 ## Project Agent Setup
 

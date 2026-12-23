@@ -25,6 +25,7 @@ Verify production SSR and assets against a locally running built server:
 npm run build
 PORT=3105 HOST=127.0.0.1 node .output/server/index.mjs &
 node scripts/verify-ssr.mjs http://127.0.0.1:3105
+node scripts/verify-browser.mjs http://127.0.0.1:3105 /tmp/opencode/shots
 ```
 
 Note: `npm run lint` points to `eslint .` but this repo currently has no ESLint config — it is not a project gate.

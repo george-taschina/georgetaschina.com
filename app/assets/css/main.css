@@ -28,6 +28,7 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   margin: 0;
+  caret-color: var(--red);
 }
 
 img {
@@ -106,6 +107,7 @@ p, li {
 
 .prose-measure {
   max-width: 62ch;
+  text-wrap: pretty;
 }
 
 .pinstripe-bg {
@@ -117,7 +119,7 @@ p, li {
   background-color: var(--pearl);
   color: var(--ink);
   border-top: 2px solid var(--ink);
-  border-radius: 2px;
+  border-radius: 0;
   padding: 24px;
 }
 
@@ -209,15 +211,6 @@ p, li {
   }
 }
 
-@keyframes thread-draw {
-  from {
-    stroke-dashoffset: var(--thread-len, 420);
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @keyframes hero-settle {
   from {
     opacity: 0;
@@ -227,10 +220,6 @@ p, li {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.red-thread {
-  animation: thread-draw 900ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
 }
 
 .hero-enter {
@@ -254,9 +243,5 @@ p, li {
   .hero-enter, .hero-enter-late {
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .red-thread {
-    stroke-dashoffset: 0 !important;
   }
 }

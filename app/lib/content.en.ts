@@ -13,7 +13,7 @@ export const content: SiteContent = {
   hero: {
     kicker: "Hi, I'm George.",
     title: 'I build AI agents that know when to stop.',
-    lead: "I work at TryHackMe building AI tools for developers, and I co-founded ChefHub.it with a real chef. I've written backend code since 2019. I play D&D for fun — I built a rules agent so we stop losing ten minutes to PDFs mid-combat.",
+    lead: "I work at TryHackMe building AI tools for developers, and I co-founded ChefHub.it with a real chef. I've written backend code since 2019. I play D&D for fun: I built a rules agent so we stop losing ten minutes to PDFs mid-combat.",
     primaryCta: 'Email me',
     secondaryCta: 'Try my D&D agent',
     photoAlt: 'George Taschina smiling in a navy pinstripe blazer and pearl necklace, holding a plastic cup',
@@ -24,8 +24,8 @@ export const content: SiteContent = {
   dnd: {
     heading: 'The agent I built for my table',
     intro: 'A PydanticAI agent with 4 tools (search_rules, read_passage, list_sources, save_note) over 10 D&D 5E books: 5,000+ pages. I use it because there is no time to flip through PDFs mid-combat, and an ungrounded model sometimes invents rules or mixes editions.',
-    recordedNotice: 'Outputs recorded from the real benchmark suite, replayed here — not generated live.',
-    scoreLine: 'Latest full suite: 41 out of 50 scenarios rated good by the LLM judge, 9 wrong — all public in the repo.',
+    recordedNotice: 'Outputs recorded from the real benchmark suite, replayed here (not generated live).',
+    scoreLine: 'Latest full suite: 41 out of 50 scenarios rated good by the LLM judge, 9 wrong. All public in the repo.',
     presetLabels: {
       hurry: 'How a player actually asks',
       trap: 'The made-up rule trap',
@@ -135,11 +135,11 @@ export const content: SiteContent = {
     items: [
       {
         title: 'Measure first, then claim it works.',
-        body: 'An agent without tests is an opinion. I use golden datasets, LLM-as-a-judge and OpenTelemetry/Logfire traces — and I publish the failures too.',
+        body: 'An agent without tests is an opinion. I use golden datasets, LLM-as-a-judge and OpenTelemetry/Logfire traces, and I publish the failures too.',
       },
       {
         title: 'A cited answer beats a confident one.',
-        body: 'A model that points to the passage it used can be checked. One that improvises in a confident tone cannot — which is why my systems are allowed to say "I don\'t know".',
+        body: 'A model that points to the passage it used can be checked. One that improvises in a confident tone cannot, which is why my systems are allowed to say "I don\'t know".',
       },
       {
         title: "If you don't need AI, I'll tell you.",

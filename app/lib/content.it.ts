@@ -25,7 +25,7 @@ export const content: SiteContent = {
     heading: "L'agente che ho costruito per il mio tavolo",
     intro: "Agente PydanticAI con 4 strumenti (search_rules, read_passage, list_sources, save_note) su 10 manuali di D&D 5E: più di 5.000 pagine. Lo uso perché a tavola non c'è tempo di sfogliare i PDF, e un modello senza fonti a volte inventa regole o le confonde con altre edizioni.",
     recordedNotice: 'Risposte registrate dalla suite di test reale e rieseguite qui, non generate in diretta. Il modello risponde in inglese.',
-    scoreLine: "Sull'ultima suite completa: 41 casi su 50 valutati good dal giudice LLM, 9 sbagliati — tutti pubblici nel repository.",
+    scoreLine: "Sull'ultima suite completa: 41 casi su 50 valutati good dal giudice LLM, 9 sbagliati. Tutti pubblici nel repository.",
     presetLabels: {
       hurry: 'Come lo chiede uno con fretta',
       trap: 'Il tranello della regola inventata',
@@ -110,7 +110,7 @@ export const content: SiteContent = {
       {
         id: 'table',
         title: 'Il tavolo',
-        body: "Quando non scrivo codice, spesso faccio il Dungeon Master a D&D. Mi sono costruito anche un copilota tutto locale che gira sulla mia GPU a casa: usa qwen3 tramite Ollama per parlare con me, FLUX per disegnare ritratti di NPC e oggetti, e tiene la memoria della campagna in un vault Obsidian. Nessun appunto della campagna finisce in cloud.",
+        body: "Quando non scrivo codice, spesso faccio il Dungeon Master a D&D. Mi sono costruito anche un copilota tutto locale che gira sulla mia GPU a casa: usa qwen3 tramite Ollama per la chat, FLUX per disegnare ritratti di NPC e oggetti, e tiene la memoria della campagna in un vault Obsidian. Nessun appunto della campagna finisce in cloud.",
       },
       {
         id: 'food',
@@ -135,11 +135,11 @@ export const content: SiteContent = {
     items: [
       {
         title: 'Prima misuro, poi dico che funziona.',
-        body: "Un agente senza test è un'opinione. Uso golden set, giudici LLM-as-a-judge e tracing con OpenTelemetry e Logfire — e pubblico anche i casi che sbagliano.",
+        body: "Un agente senza test è un'opinione. Uso golden set, giudici LLM-as-a-judge e tracing con OpenTelemetry e Logfire, e pubblico anche i casi che sbagliano.",
       },
       {
         title: 'Una risposta con fonte vale più di una sicura di sé.',
-        body: "Un modello che cita il passaggio da cui ha preso la risposta si può controllare. Uno che improvvisa con tono sicuro no: per questo insegno ai miei sistemi anche a dire «non lo so».",
+        body: "Un modello che cita il passaggio da cui ha preso la risposta si può controllare. Uno che improvvisa con tono sicuro no, per questo i miei sistemi possono dire «non lo so».",
       },
       {
         title: 'Se non ti serve l’AI, te lo dico.',

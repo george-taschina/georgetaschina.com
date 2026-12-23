@@ -151,7 +151,7 @@ function selectPreset(id: DndPresetId) {
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   font-style: normal;
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.35;
   color: var(--ink);
   margin: 0;
   overflow-wrap: anywhere;
@@ -165,7 +165,7 @@ function selectPreset(id: DndPresetId) {
   gap: 12px;
   background-color: var(--pearl);
   border-top: 2px solid var(--ink);
-  border-radius: 2px;
+  border-radius: 0;
   color: var(--ink);
 }
 
@@ -174,7 +174,7 @@ function selectPreset(id: DndPresetId) {
   padding: 16px;
   background-color: var(--pearl);
   border-top: 2px solid var(--ink);
-  border-radius: 2px;
+  border-radius: 0;
   color: var(--ink);
   font-size: 15px;
 }

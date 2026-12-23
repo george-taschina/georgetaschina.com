@@ -41,10 +41,11 @@ defineProps<{
 }
 
 .cat-note {
-  border-left: 3px solid var(--red);
-  border-top: 0;
-  padding-left: 22px;
-  padding-top: 4px;
+  background-color: var(--pearl);
+  border: 1px solid rgba(23, 35, 61, 0.12);
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  padding: 24px 26px;
 }
 
 .off-title {

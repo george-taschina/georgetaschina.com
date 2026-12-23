@@ -17,6 +17,8 @@ test('all page components exist in app/components with expected hooks', () => {
   for (const hook of ['data-test="preset-hurry"', 'data-test="preset-trap"', 'data-test="preset-offtopic"', 'data-test="dnd-question"', 'data-test="dnd-tools"', 'data-test="dnd-no-tools"', 'data-test="dnd-answer"', 'lang="en"']) {
     assert.ok(demo.includes(hook), `DndDemo missing ${hook}`)
   }
+  const work = read('app/components/WorkStories.vue')
+  assert.ok(!work.includes('loading="lazy"'), 'ChefHub story image must load eagerly (small local webp, no lazy blank/CLS)')
 })
 
 test('pages and app shell use GeorgePage without NuxtLayout', () => {

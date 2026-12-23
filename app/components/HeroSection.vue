@@ -8,32 +8,16 @@ defineProps<{
 
 <template>
   <section class="pinstripe-bg hero-section" aria-labelledby="hero-title">
-    <div class="site-wrap hero-wrap">
-      <svg
-        class="hero-thread hidden lg:block"
-        viewBox="0 0 24 420"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          class="red-thread"
-          d="M12 0 C 7 140, 16 280, 12 420"
-          fill="none"
-          stroke="var(--red)"
-          stroke-width="1.5"
-          stroke-dasharray="420"
-          stroke-dashoffset="0"
-          style="--thread-len: 420"
-        />
-      </svg>
-
-      <div class="hero-grid grid lg:grid-cols-12 gap-10 items-start">
-        <div class="order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1 min-w-0">
-          <p class="hero-kicker">{{ hero.kicker }}</p>
-          <h1 id="hero-title" class="display-title hero-enter">{{ hero.title }}</h1>
+    <div class="site-wrap">
+      <div class="hero-inner">
+        <div class="hero-head min-w-0">
+          <div class="hero-red-bar" aria-hidden="true"></div>
+          <h1 id="hero-title" class="display-title hero-enter">
+            <span class="h1-greet">{{ hero.kicker }}</span>{{ hero.title }}
+          </h1>
         </div>
 
-        <figure class="hero-figure order-2 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 hero-enter-late">
+        <figure class="hero-figure hero-enter-late">
           <div class="portrait-mat">
             <div class="portrait-frame">
               <img
@@ -53,7 +37,7 @@ defineProps<{
           </figcaption>
         </figure>
 
-        <div class="order-3 lg:col-span-7 lg:col-start-1 lg:row-start-2 min-w-0 hero-body">
+        <div class="hero-body min-w-0">
           <p class="prose-measure hero-lead hero-enter hero-enter-late">{{ hero.lead }}</p>
           <div class="flex flex-wrap items-center gap-6">
             <a class="btn-primary" href="mailto:g.taschina@georgetaschina.com">{{ hero.primaryCta }}</a>
@@ -66,39 +50,37 @@ defineProps<{
 </template>
 
 <style scoped>
-.hero-section {
-  position: relative;
+/* Mobile (default): natural vertical flow — H1 -> portrait -> lead/CTAs */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.hero-wrap {
-  position: relative;
+.hero-red-bar {
+  width: 56px;
+  height: 3px;
+  background-color: var(--red);
+  margin-bottom: 20px;
 }
 
-.hero-thread {
-  position: absolute;
-  left: 4px;
-  top: 6px;
-  width: 20px;
-  height: 420px;
-  pointer-events: none;
-  z-index: 1;
+.display-title {
+  margin-bottom: 28px;
 }
 
-.hero-grid {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-kicker {
+.h1-greet {
+  display: block;
   font-family: var(--font-sans);
-  font-size: 20px;
+  font-weight: 500;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  letter-spacing: 0;
+  line-height: 1.35;
   color: var(--ink-soft);
-  margin: 0 0 16px;
-  line-height: 1.4;
+  margin-bottom: 0.55em;
 }
 
-.hero-body {
-  margin-top: -12px;
+.hero-figure {
+  margin: 0 0 32px;
 }
 
 .hero-lead {
@@ -107,16 +89,6 @@ defineProps<{
   line-height: 1.65;
   color: var(--ink);
   margin: 0 0 28px;
-}
-
-@media (min-width: 1024px) {
-  .hero-body {
-    margin-top: -28px;
-  }
-}
-
-.hero-figure {
-  margin: 0;
 }
 
 .portrait-mat {
@@ -144,5 +116,31 @@ defineProps<{
 .caption-link {
   font-size: 14px;
   min-height: 40px;
+}
+
+/* Desktop: text flows naturally on left, portrait pinned top-right */
+@media (min-width: 1024px) {
+  .hero-inner {
+    display: block;
+    position: relative;
+    min-height: 730px;
+  }
+
+  .hero-head {
+    max-width: 58%;
+  }
+
+  .hero-body {
+    max-width: 58%;
+  }
+
+  .hero-figure {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 36%;
+    max-width: 390px;
+    margin: 0;
+  }
 }
 </style>

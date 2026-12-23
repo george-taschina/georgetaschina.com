@@ -38,7 +38,7 @@ function externalAttrs(link: LinkItem) {
       </div>
 
       <div class="footer-bottom flex flex-wrap items-center justify-between gap-4">
-        <p class="legal-line">{{ content.footer.copyright }} · {{ content.contact.locationLine }}</p>
+        <p class="legal-line flex flex-wrap gap-x-3"><span>{{ content.footer.copyright }}</span><span>{{ content.contact.locationLine }}</span></p>
         <div class="flex flex-wrap items-center gap-6">
           <a
             :href="content.footer.xLink.href"

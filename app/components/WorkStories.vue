@@ -26,7 +26,6 @@ function externalAttrs(link: LinkItem) {
               :alt="work.stories[0].image.alt"
               :width="work.stories[0].image.width"
               :height="work.stories[0].image.height"
-              loading="lazy"
               class="story-img"
             >
           </div>
@@ -80,12 +79,11 @@ function externalAttrs(link: LinkItem) {
         <h3 class="experience-title">{{ work.experienceHeading }}</h3>
         <ul class="roles-list">
           <li v-for="role in work.roles" :key="role.company" class="hairline-row role-row">
-            <div class="role-main">
+            <div class="role-main min-w-0">
               <p class="role-head">
                 <span class="role-company">{{ role.company }}</span>
-                <span class="role-sep"> — </span>
-                <span class="role-title">{{ role.title }}</span>
               </p>
+              <p class="role-title-line">{{ role.title }}</p>
               <p v-if="role.detail" class="role-detail">{{ role.detail }}</p>
             </div>
             <span class="role-period">{{ role.period }}</span>
@@ -234,12 +232,11 @@ function externalAttrs(link: LinkItem) {
   color: var(--ink);
 }
 
-.role-title {
+.role-title-line {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
   color: var(--ink);
-}
-
-.role-sep {
-  color: var(--ink-soft);
 }
 
 .role-detail {

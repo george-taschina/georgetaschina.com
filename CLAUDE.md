@@ -1,59 +1,114 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for agents working on George Cosmin Taschina's personal website (`georgetaschina.com`).
 
 ## Project Overview
 
-Executive personal website and B2B AI advisory platform for **George Cosmin Taschina** — Senior AI & Software Engineer (8 years of experience), currently **Senior Software Engineer — AI Enablement & Growth at TryHackMe** (March 2026 – Present). Built with Nuxt 4, TypeScript, and Tailwind CSS featuring a refined, executive, architecture-first dark engineering aesthetic.
+Personal, editorial bilingual website for **George Cosmin Taschina** — software engineer (AI Enablement at TryHackMe, co-founder & CTO of ChefHub.it, backend developer since 2019, D&D player/DM).
 
-**Design Philosophy**: High-trust, architecture-first executive dark aesthetic inspired by Linear, Vercel, Anthropic, and Stripe. Crisp editorial typography, interactive reference architecture blueprints, verified production telemetry benchmarks, and dual positioning for international tech leaders and Italian B2B SME / institutional advisory (*AI Sartoriale* & *Voucher Digitalizzazione PMI 2026*).
+Design direction: **"Pinstripe & a Plastic Cup"** — derived from George's own portrait (navy pinstripe blazer, pearls, red pocket square, plastic cup) and his Italian roots. Chalk-white paper, pinstripe navy, pocket-square red, warm pearl, self-hosted Bodoni Moda display over Archivo body, one red basting-thread motif, real photography, and recorded outputs from his real D&D agent benchmark as the interactive proof.
 
-## Development Commands
+Languages: **Italian is the default at `/`** and **English is at `/en`**. Both locales are real translated copy with identical facts/numbers and reciprocal `hreflang`.
+
+## Commands
 
 ```bash
-npm run dev      # Start development server at http://localhost:3000
-npm run build    # Build for production
-npm run preview  # Preview production build
-npm run generate # Generate static site
+npm run dev        # dev server (default http://localhost:3000)
+npm run build      # production build into .output/
+npm test           # node --test tests/*.test.mjs (Node 22 native TS stripping, zero test deps)
+npm run generate   # static generation if ever needed
 ```
+
+Verify production SSR and assets against a locally running built server:
+
+```bash
+npm run build
+PORT=3105 HOST=127.0.0.1 node .output/server/index.mjs &
+node scripts/verify-ssr.mjs http://127.0.0.1:3105
+```
+
+Note: `npm run lint` points to `eslint .` but this repo currently has no ESLint config — it is not a project gate.
 
 ## Architecture
 
-### Tech Stack
-- **Framework**: Nuxt 4 (compatibility version 4)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS with executive dark engineering palette
-- **Icons**: lucide-vue-next
+Nuxt (`nuxt ^3.16.1` with `future.compatibilityVersion: 4`, `app/` directory), Vue 3 `<script setup lang="ts">`, Tailwind layout utilities over one plain-CSS design-token stylesheet. Keep Nuxt version unchanged.
 
-### Project Structure
 ```
 app/
-├── app.vue                         # Root component
-├── assets/css/main.css             # Executive dark theme & architectural panel utilities
+├── app.vue                         # <NuxtPage /> only — no NuxtLayout wrapper
+├── assets/css/main.css             # single stylesheet: palette vars, fonts, shared classes, motion rules
 ├── components/
-│   ├── layout/
-│   │   ├── TheNavbar.vue           # Executive brand signature + numbered section navigation
-│   │   └── TheFooter.vue           # Coordinates, social links & copyright
-│   └── sections/
-│       ├── HeroSection.vue         # Executive positioning + interactive 3-layer Reference Architecture Blueprint
-│       ├── ServicesSection.vue     # 4-Week Production AI Sprints, MCP Factories & Italian B2B/PMI Grant Advisory
-│       ├── AboutSection.vue        # Engineering principles, Nov 2026 AI Buildcamp certification & 3-domain stack matrix
-│       ├── ExperienceSection.vue   # Executive career track record (TryHackMe, Fleequid, Facile.it, Wezard, Rivelo, etc.)
-│       ├── ProjectsSection.vue     # Flagship case studies (ChefHub, Production RAG/MCP, Fleequid, Rivelo)
-│       └── ContactSection.vue      # Executive discovery CTA & direct coordinates (+39 366 105 6834)
-├── layouts/
-│   └── default.vue                 # Navbar + slot + Footer
+│   ├── GeorgePage.vue              # composition root for a locale: SEO meta, head links, JSON-LD, layout
+│   ├── SiteHeader.vue              # wordmark, 3 anchor links, locale switch, email link, skip link
+│   ├── HeroSection.vue             # pinstripes, red thread, H1, portrait, CTAs
+│   ├── DndDemo.vue                 # interactive switcher over 3 recorded benchmark presets
+│   ├── WorkStories.vue             # ChefHub story, TryHackMe + open source, #experience career rows
+│   ├── OffDuty.vue                 # 4 personal blocks: D&D table, food/IG, MerdGatto cat, WoW
+│   ├── Principles.vue              # 3 hairline principle rows
+│   └── SiteFooter.vue              # dark navy close, two doors (company / human), social links
 ├── lib/
-│   └── utils.ts                    # cn() helper
+│   ├── content.types.ts            # SiteContent and related interfaces (type-only imports)
+│   ├── content.it.ts               # Italian copy (export const content: SiteContent)
+│   ├── content.en.ts               # English copy (export const content: SiteContent)
+│   ├── dnd-presets.ts              # verbatim benchmark rows + formatToolCall / formatToolTrace
+│   └── seo.ts                      # SITE_ORIGIN, locale paths, buildPersonJsonLd, buildLocaleHead
 └── pages/
-    └── index.vue                   # Single page with SEO meta & Schema.org Person JSON-LD
+    ├── index.vue                   # <GeorgePage lang="it" />
+    └── en.vue                      # <GeorgePage lang="en" />
 
-public/                             # Static assets, sitemap.xml, robots.txt, site.webmanifest
-nuxt.config.ts                      # Nuxt + SEO configuration
-tailwind.config.ts                  # Theme configuration
+public/
+├── images/george-portrait.jpg      # real portrait (960x1440)
+├── images/chefhub-live.webp        # real capture of chefhub.it Milano search (1280x800)
+├── share.jpg                       # OG image (1200x630) with real portrait
+├── favicon.svg + PNG icons         # navy GT monogram with red bar
+├── sitemap.xml                     # / and /en with xhtml:link hreflang alternates
+└── site.webmanifest
+
+scripts/
+├── verify-html.mjs                 # pure verifyPageHtml(html, lang) checks
+└── verify-ssr.mjs                  # fetches / and /en + local images from a running server
+
+tests/                              # node:test .mjs suites importing app/lib/*.ts directly
+docs/superpowers/                   # design spec, implementation plan, verification log
 ```
 
-### Deployment
-- **Build output**: `.output/` directory
-- **Preview**: `node .output/server/index.mjs`
-- **Cloud Run**: Automated GCP Cloud Build triggers on push to `main` (`georgetaschina-com` service in `europe-west4` and `europe-west12` under project `georgetaschina`).
+Locale routes are `app/pages/index.vue` (Italian, `/`) and `app/pages/en.vue` (English, `/en`). Copy lives only in `app/lib/content.it.ts` and `app/lib/content.en.ts`. When changing copy, update both locales in the same commit — `tests/content.test.mjs` asserts deep structural parity.
+
+The D&D demo presets in `app/lib/dnd-presets.ts` are copied byte-for-byte from `george-taschina/dnd-rag-assistant` `evals/results_judged.json` at pinned commit `ac1e903e8fd9ed5474ca32e9cebbe9f01ffb87bc`. Never paraphrase or hand-edit their `question`/`answer` strings — `tests/dnd-presets.test.mjs` checks SHA-256 hashes and exact tool arrays. Always label them as recorded test outputs replayed on the page, never as live LLM responses.
+
+## Design and Copy Guardrails
+
+Design tokens (5 colors only):
+- `--paper: #FBFAF6`, `--ink: #17233D`, `--ink-soft: #4E5668`, `--red: #C4252D`, `--pearl: #EDE9E0`.
+- `--red` on `--ink` is 2.72:1 — never put red text or red links on the dark navy footer. On `.dark-close` use `--paper` text/links and `--paper` focus outlines; primary buttons keep `--red` fill with `--paper` text (5.51:1).
+
+Typography and style rules:
+- Self-hosted via `@fontsource-variable/bodoni-moda` (`opsz.css`) and `@fontsource-variable/archivo` (`wght.css`) imported in `nuxt.config.ts`. Do not load Google Fonts, Geist, or Inter.
+- Headings are Bodoni Moda roman only (`font-style: normal`). Never italicize or recolor a single word of a heading.
+- Body is Archivo, max measure `62ch`. Monospace only for literal tool calls/JSON args.
+- Use hairline rules and whitespace for structure. No uniform rounded shadowed card grids, no pill badges above H1, no ALL-CAPS tracked eyebrows, no `01 //` labels on non-sequences, no `→` on links, no sticky bottom CTA bar, no scroll-triggered fade reveals.
+- Motion is one load-time hero settle + one red-thread draw (CSS `@keyframes` with `backwards` fill mode) plus user-triggered state changes. Everything stays visible in SSR HTML without JS, and `@media (prefers-reduced-motion: reduce)` disables all animation.
+
+Banned aesthetics to never bring back:
+- Never model or brief this site on Linear-style SaaS templates, Vercel-style clones or other startup house styles.
+- No dark obsidian page background, bronze `#a08672`, emerald/amber theme tokens, painterly-landscape canvases, or fake HR handbook chat widgets.
+- No stock illustrations or photos of other people presented as George or his team.
+
+Content facts and personal boundaries (confirmed by George — `tests/` and `scripts/verify-html.mjs` enforce them):
+- Career start is **2019** (`dal 2019` / `since 2019`) — never "8 years" / "8 anni".
+- Fleequid conversion lift is **+20% only** and belongs only to Fleequid (never `30%` or ranges, never in TryHackMe copy).
+- Rivelo is **zero-downtime migration to GCP and Kubernetes with no percentage**.
+- Do not publish George's phone number (no phone number field in JSON-LD, no `tel:` links). Contact is email and social DMs.
+- Do not add grant/voucher scheme copy, the local Fresonara sports-club site, or guitar/music mentions — George opted out of these.
+- Approved personal topics on the page: D&D table and local DM copilot on his home GPU (no ports/IPs), food and humour with Instagram link, **MerdGatto (his cat)**, and WoW Shadow Priest.
+- Approved social URLs: Instagram `https://www.instagram.com/georgee_littlepocket`, GitHub `https://github.com/george-taschina`, LinkedIn `https://www.linkedin.com/in/george-taschina/`, X `https://x.com/george_taschina`, ChefHub `https://chefhub.it`.
+
+## Project Agent Setup
+
+Project-local OpenCode skills/MCP are configured in `opencode.json` and `skills-lock.json`, with skills in `.agents/skills/` and `.opencode/skills/` (Superpowers plugin, Playwright MCP, frontend-design, emil-design-eng, better-interface, impeccable, etc.). Start OpenCode with `/home/george/georgetaschina.com` as working directory so the project `opencode.json` loads Superpowers and Playwright MCP.
+
+## Deployment
+
+- Multi-stage `Dockerfile` (`node:22-alpine`): runs `npm i` and `npm run build`, then copies `.output` into a runtime image running `node /app/server/index.mjs` on port `3000`.
+- Cloud Run deployment runs automatically via GCP Cloud Build on push to `main` (project `georgetaschina`, service `georgetaschina-com`).
+- **Always work on a feature branch.** Never push to `main`, merge to `main`, or deploy without George's explicit approval.

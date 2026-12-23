@@ -1,6 +1,8 @@
 {
-  "name": "George Cosmin Taschina — Senior AI & Software Engineer",
+  "name": "George Cosmin Taschina",
   "short_name": "George Taschina",
+  "lang": "it",
+  "start_url": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +15,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#080a0f",
-  "background_color": "#080a0f",
+  "theme_color": "#FBFAF6",
+  "background_color": "#FBFAF6",
   "display": "standalone"
 }

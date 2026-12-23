@@ -183,6 +183,32 @@ p, li {
   outline-offset: 3px;
 }
 
+.dark-close .section-title, .dark-close h2, .dark-close h3, .dark-close p, .dark-close li { color: var(--paper); }
+.dark-close .link-plain { color: var(--paper); text-decoration-color: rgba(251, 250, 246, 0.5); }
+.dark-close .link-plain:hover { text-decoration-color: var(--paper); }
+
+.page-main > section {
+  padding-block: 76px;
+  border-top: 1px solid rgba(23, 35, 61, 0.12);
+}
+
+.page-main > section.hero-section {
+  border-top: 0;
+  padding-top: 68px;
+  padding-bottom: 84px;
+}
+
+@media (max-width: 767px) {
+  .page-main > section {
+    padding-block: 56px;
+  }
+
+  .page-main > section.hero-section {
+    padding-top: 36px;
+    padding-bottom: 60px;
+  }
+}
+
 @keyframes thread-draw {
   from {
     stroke-dashoffset: var(--thread-len, 420);

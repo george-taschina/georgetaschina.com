@@ -11,23 +11,24 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
   ],
 
-  css: ['@/assets/css/main.css', '@/assets/css/site.css'],
+  css: [
+    '@fontsource-variable/bodoni-moda/opsz.css',
+    '@fontsource-variable/archivo/wght.css',
+    '~/assets/css/main.css',
+  ],
 
   app: {
     head: {
       htmlAttrs: {
-        lang: 'en',
+        lang: 'it',
       },
-      title: 'George Taschina: AI agents and RAG systems for product teams',
+      title: 'George Cosmin Taschina — Ingegnere software e AI',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'author', content: 'George Taschina' },
+        { name: 'author', content: 'George Cosmin Taschina' },
+        { name: 'theme-color', content: '#FBFAF6' },
         { property: 'og:site_name', content: 'George Taschina' },
-        { property: 'og:url', content: 'https://georgetaschina.com/' },
-      ],
-      link: [
-        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       ],
     },
   },

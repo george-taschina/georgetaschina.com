@@ -12,15 +12,17 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "nuxt": "^3.16.1",
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0",
-    "radix-vue": "^1.9.12",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@vueuse/core": "^12.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "tailwind-merge": "^2.6.0",
     "lucide-vue-next": "^0.468.0",
-    "@vueuse/core": "^12.5.0"
+    "nuxt": "^3.16.1",
+    "radix-vue": "^1.9.12",
+    "tailwind-merge": "^2.6.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.2.0",

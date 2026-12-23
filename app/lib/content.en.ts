@@ -43,6 +43,7 @@ export const content: SiteContent = {
   },
   work: {
     heading: "Things I've built",
+    openSourceHeading: 'Also open source',
     stories: [
       {
         // Source: https://chefhub.it/chi-siamo and https://github.com/george-taschina
@@ -55,7 +56,7 @@ export const content: SiteContent = {
         ],
         bullets: [
           '0% commission when you book a chef directly (10% with the Concierge service).',
-          'Over 100 Italian cities covered by map search.',
+          'Verified chefs with prices, cuisines and reviews shown on their profiles.',
           'TypeScript, NestJS, Nuxt, PostgreSQL, deployed on Google Cloud Run.',
         ],
         image: {

@@ -3,19 +3,19 @@
 // Run with a local server already listening, e.g.:
 //   PORT=3105 node .output/server/index.mjs &
 //   node scripts/verify-browser.mjs http://127.0.0.1:3105
-import { spawn, execFileSync } from 'node:child_process'
-import { writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs'
+import { spawn } from 'node:child_process'
+import { writeFileSync, mkdirSync, rmSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const base = (process.argv[2] || 'http://127.0.0.1:3105').replace(/\/$/, '')
 const outDir = process.argv[3] || '/tmp/opencode/shots'
 mkdirSync(outDir, { recursive: true })
 
-const port = 9245
 const profileDir = `/tmp/opencode/chrome-verify-${Date.now()}`
 const chrome = spawn('google-chrome', [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
-  `--remote-debugging-port=${port}`, `--user-data-dir=${profileDir}`,
+  '--remote-debugging-port=0', `--user-data-dir=${profileDir}`,
+  '--no-first-run',
   '--window-size=1440,900', 'about:blank',
 ], { stdio: 'ignore' })
 
@@ -29,14 +29,26 @@ function ok(cond, name, detail = '') {
   console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`)
 }
 
+let port = null
 let targets = null
-for (let i = 0; i < 60; i++) {
-  try {
-    const r = await fetch(`http://127.0.0.1:${port}/json`)
-    targets = await r.json()
-    if (targets.some((t) => t.type === 'page')) break
-  } catch {}
-  await sleep(250)
+try {
+  for (let i = 0; i < 60; i++) {
+    try {
+      if (!port && readFileSync(`${profileDir}/DevToolsActivePort`, 'utf8')) {
+        port = Number(readFileSync(`${profileDir}/DevToolsActivePort`, 'utf8').split('\n')[0].trim())
+      }
+      if (!port) { await sleep(200); continue }
+      const r = await fetch(`http://127.0.0.1:${port}/json`)
+      targets = await r.json()
+      if (targets.some((t) => t.type === 'page')) break
+    } catch {}
+    await sleep(200)
+  }
+  if (!targets) throw new Error('Chrome CDP endpoint did not become ready')
+} catch (err) {
+  chrome.kill('SIGKILL')
+  try { rmSync(profileDir, { recursive: true, force: true }) } catch {}
+  throw err
 }
 const page = targets.find((t) => t.type === 'page')
 const ws = new WebSocket(page.webSocketDebuggerUrl)
@@ -149,6 +161,14 @@ try {
         return { secBottom: Math.round(sec.bottom), figBottom: Math.round(fig.bottom), fits: fig.bottom <= sec.bottom - 16 }
       })()`)
       ok(heroFit.fits, `portrait stays inside hero section with margin (${lang} ${w}x${h})`, JSON.stringify(heroFit))
+      if (w === 390) {
+        const touchBad = await evaluate(`[...document.querySelectorAll('a, button')].filter(el => {
+          const r = el.getBoundingClientRect()
+          const cs = getComputedStyle(el)
+          return r.width > 0 && r.height > 0 && cs.display !== 'none' && r.left >= 0
+        }).map(el => ({ text: (el.textContent || '').trim().slice(0, 30), h: Math.round(el.getBoundingClientRect().height) })).filter(x => x.h < 43.5)`)
+        ok(touchBad.length === 0, `all visible links/buttons on 390px meet 44px touch height (${lang})`, JSON.stringify(touchBad))
+      }
       await shot(`${lang}-${w}-hero.png`, false)
       // Bounded scroll to bottom and back so below-fold layout and any lazy assets settle
       await evaluate(`(async () => {
@@ -163,6 +183,11 @@ try {
       await shot(`${lang}-${w}-full.png`, true)
     }
   }
+
+  await send('Emulation.setDeviceMetricsOverride', { width: 768, height: 1024, deviceScaleFactor: 1, mobile: true })
+  await navigate(base + '/')
+  const ctaBottom768 = await evaluate(`Math.round(document.querySelector('.hero-body .btn-primary').getBoundingClientRect().bottom)`)
+  ok(ctaBottom768 <= 1000, 'tablet 768x1024 shows primary hero CTA within first viewport height', String(ctaBottom768) + 'px')
 
   await send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 900, deviceScaleFactor: 1, mobile: false })
   await navigate(base + '/')
@@ -188,6 +213,11 @@ try {
     aLang: document.querySelector('[data-test="dnd-answer"]').getAttribute('lang'),
     a: document.querySelector('[data-test="dnd-answer"]').textContent,
   })`)
+  const h1Text = await evaluate(`document.querySelector('h1').textContent`)
+  ok(h1Text.includes('George. Costruisco'), 'H1 textContent has clean whitespace between greeting and title', h1Text.slice(0, 60))
+  const qLang = await evaluate(`document.querySelector('[data-test="dnd-question"]').getAttribute('lang')`)
+  ok(qLang === 'en', 'D&D recorded English question has lang="en"', String(qLang))
+
   ok(initial.pressed === 'true' && initial.q.includes('i wanna hit the dude next to me when he runs away') && initial.aLang === 'en' && initial.a.includes('You can make an opportunity attack'), 'initial preset hurry correct on IT')
 
   await clickSelector('[data-test="preset-trap"]')

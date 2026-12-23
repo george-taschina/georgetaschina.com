@@ -53,14 +53,27 @@ export function verifyPageHtml(html, lang) {
     errors.push(`expected H1 "${EXPECTED_H1[expectedLang]}" in SSR HTML`)
   }
 
-  for (const hl of ['it', 'en', 'x-default']) {
-    if (!new RegExp(`hreflang=["']${hl}["']`, 'i').test(html)) {
-      errors.push(`missing hreflang="${hl}"`)
-    }
+  const getAttr = (tag, name) => {
+    const m = tag.match(new RegExp(`\\b${name}=["']([^"']+)["']`, 'i'))
+    return m ? m[1] : null
+  }
+  const linkTags = html.match(/<link\b[^>]*>/gi) || []
+  const links = linkTags.map((tag) => ({
+    rel: getAttr(tag, 'rel'),
+    href: getAttr(tag, 'href'),
+    hreflang: getAttr(tag, 'hreflang'),
+  }))
+
+  const expectedCanonical = expectedLang === 'it' ? 'https://georgetaschina.com/' : 'https://georgetaschina.com/en'
+  const canonicals = links.filter((l) => l.rel === 'canonical')
+  if (canonicals.length !== 1 || canonicals[0].href !== expectedCanonical) {
+    errors.push(`expected exactly one canonical link to ${expectedCanonical}`)
   }
 
-  if (!/<link\b(?=[^>]*rel=["']canonical["'])(?=[^>]*href=["'][^"']*georgetaschina\.com)[^>]*>/i.test(html)) {
-    errors.push('missing canonical link to georgetaschina.com')
+  for (const [hl, expectedHref] of [['it', 'https://georgetaschina.com/'], ['en', 'https://georgetaschina.com/en'], ['x-default', 'https://georgetaschina.com/']]) {
+    if (!links.some((l) => l.rel === 'alternate' && l.hreflang === hl && l.href === expectedHref)) {
+      errors.push(`missing <link rel="alternate" hreflang="${hl}" href="${expectedHref}">`)
+    }
   }
 
   if (!html.includes('https://www.instagram.com/georgee_littlepocket')) {

@@ -31,6 +31,8 @@ test('locales have identical structure', () => {
 })
 
 test('collections and pinned off-duty/principle items match spec', () => {
+  assert.equal(it.work.openSourceHeading, 'Anche open source')
+  assert.equal(en.work.openSourceHeading, 'Also open source')
   for (const c of [it, en]) {
     assert.equal(c.work.roles.length, 6)
     assert.deepEqual(c.offDuty.items.map((x) => x.id), ['table', 'food', 'cat', 'wow'])
@@ -60,8 +62,9 @@ test('career numbers follow George confirmed facts', () => {
     assert.match(rivelo.detail, /Kubernetes/)
     const thmStory = JSON.stringify(c.work.stories[1])
     assert.ok(!thmStory.includes('20%') && !thmStory.includes('30%'))
-    assert.equal(c.dnd.judgePrefix, 'LLM-as-a-Judge')
-  }
+  assert.equal(c.dnd.judgePrefix, 'LLM-as-a-Judge')
+  assert.ok(typeof c.work.openSourceHeading === 'string' && c.work.openSourceHeading.length > 0)
+}
 })
 
 test('forbidden personal info and old sales claims are absent', () => {

@@ -62,6 +62,7 @@ function externalAttrs(link: LinkItem) {
           </div>
 
           <div class="lg:col-span-5 lg:col-start-8 min-w-0 oss-block">
+            <h3 class="oss-title">{{ work.openSourceHeading }}</h3>
             <div
               v-for="repo in work.stories[1].repos || []"
               :key="repo.name"
@@ -168,14 +169,22 @@ function externalAttrs(link: LinkItem) {
   border-bottom: 1px solid rgba(23, 35, 61, 0.14);
 }
 
+.oss-title {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
 .repo-row {
-  padding-block: 18px;
+  padding-block: 12px;
 }
 
 .repo-link {
   font-weight: 500;
   font-size: 15px;
-  min-height: 32px;
   overflow-wrap: anywhere;
 }
 

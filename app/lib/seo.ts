@@ -46,6 +46,8 @@ export function buildLocaleHead(lang: Locale): { htmlAttrs: { lang: Locale }; li
       { rel: 'alternate', hreflang: 'en', href: SITE_ORIGIN + '/en' },
       { rel: 'alternate', hreflang: 'x-default', href: SITE_ORIGIN + '/' },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'icon', href: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     ],
   }
 }

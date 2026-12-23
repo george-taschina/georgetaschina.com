@@ -6,7 +6,7 @@ Guidance for agents working on George Cosmin Taschina's personal website (`georg
 
 Personal, editorial bilingual website for **George Cosmin Taschina** — software engineer (AI Enablement at TryHackMe, co-founder & CTO of ChefHub.it, backend developer since 2019, D&D player/DM).
 
-Design direction: **"Pinstripe & a Plastic Cup"** — derived from George's own portrait (navy pinstripe blazer, pearls, red pocket square, plastic cup) and his Italian roots. Chalk-white paper, pinstripe navy, pocket-square red, warm pearl, self-hosted Bodoni Moda display over Archivo body, one red basting-thread motif, real photography, and recorded outputs from his real D&D agent benchmark as the interactive proof.
+Design direction: **"Pinstripe & a Plastic Cup"** — derived from George's own portrait (navy pinstripe blazer, pearls, red pocket square, plastic cup) and his Italian roots. Chalk-white paper, pinstripe navy, pocket-square red, warm pearl, self-hosted Bodoni Moda display over Archivo body, a short red accent bar and red square stitch bullet markers, real photography, and recorded outputs from his real D&D agent benchmark as the interactive proof.
 
 Languages: **Italian is the default at `/`** and **English is at `/en`**. Both locales are real translated copy with identical facts/numbers and reciprocal `hreflang`.
 
@@ -15,7 +15,7 @@ Languages: **Italian is the default at `/`** and **English is at `/en`**. Both l
 ```bash
 npm run dev        # dev server (default http://localhost:3000)
 npm run build      # production build into .output/
-npm test           # node --test tests/*.test.mjs (Node 22 native TS stripping, zero test deps)
+npm test           # node --test tests/*.test.mjs (zero npm test deps; python3 + Pillow needed for icon checks)
 npm run generate   # static generation if ever needed
 ```
 
@@ -41,7 +41,7 @@ app/
 ├── components/
 │   ├── GeorgePage.vue              # composition root for a locale: SEO meta, head links, JSON-LD, layout
 │   ├── SiteHeader.vue              # wordmark, 3 anchor links, locale switch, email link, skip link
-│   ├── HeroSection.vue             # pinstripes, red thread, H1, portrait, CTAs
+│   ├── HeroSection.vue             # pinstripes, red accent bar, H1 (with greeting span), portrait, CTAs
 │   ├── DndDemo.vue                 # interactive switcher over 3 recorded benchmark presets
 │   ├── WorkStories.vue             # ChefHub story, TryHackMe + open source, #experience career rows
 │   ├── OffDuty.vue                 # 4 personal blocks: D&D table, food/IG, MerdGatto cat, WoW
@@ -66,8 +66,9 @@ public/
 └── site.webmanifest
 
 scripts/
-├── verify-html.mjs                 # pure verifyPageHtml(html, lang) checks
-└── verify-ssr.mjs                  # fetches / and /en + local images from a running server
+├── verify-html.mjs                 # pure verifyPageHtml(html, lang) checks (<link> canonical/hreflang + bans)
+├── verify-ssr.mjs                  # fetches / and /en + local images from a running server
+└── verify-browser.mjs              # zero-dependency CDP browser checks via installed Chrome
 
 tests/                              # node:test .mjs suites importing app/lib/*.ts directly
 docs/superpowers/                   # design spec, implementation plan, verification log
@@ -88,7 +89,7 @@ Typography and style rules:
 - Headings are Bodoni Moda roman only (`font-style: normal`). Never italicize or recolor a single word of a heading.
 - Body is Archivo, max measure `62ch`. Monospace only for literal tool calls/JSON args.
 - Use hairline rules and whitespace for structure. No uniform rounded shadowed card grids, no pill badges above H1, no ALL-CAPS tracked eyebrows, no `01 //` labels on non-sequences, no `→` on links, no sticky bottom CTA bar, no scroll-triggered fade reveals.
-- Motion is one load-time hero settle + one red-thread draw (CSS `@keyframes` with `backwards` fill mode) plus user-triggered state changes. Everything stays visible in SSR HTML without JS, and `@media (prefers-reduced-motion: reduce)` disables all animation.
+- Motion is a single load-time hero settle (`hero-settle` CSS `@keyframes` with `backwards` fill mode) plus user-triggered preset switches and short link hover transitions. Everything stays visible in SSR HTML without JS, and `@media (prefers-reduced-motion: reduce)` disables all animation.
 
 Banned aesthetics to never bring back:
 - Never model or brief this site on Linear-style SaaS templates, Vercel-style clones or other startup house styles.

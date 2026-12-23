@@ -18,7 +18,7 @@ for (const [path, lang] of [['/', 'it'], ['/en', 'en']]) {
   for (const err of verifyPageHtml(html, lang)) {
     failures.push(`${path}: ${err}`)
   }
-  if (path === '/') {
+  if (path === '/' || path === '/en') {
     for (const m of html.matchAll(/<img\b[^>]*\bsrc="(\/[^"]+)"/g)) {
       const imgRes = await fetchOk(base + m[1])
       if (!imgRes.ok) failures.push(`image ${m[1]} returned HTTP ${imgRes.status}`)

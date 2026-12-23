@@ -59,7 +59,7 @@ function selectPreset(id: DndPresetId) {
         <div class="lg:col-span-5 min-w-0 space-y-7">
           <div>
             <p class="label-small">{{ labels.questionLabel }}</p>
-            <p data-test="dnd-question" class="question-text">“{{ activePreset.question }}”</p>
+            <p lang="en" data-test="dnd-question" class="question-text">“{{ activePreset.question }}”</p>
           </div>
 
           <div>
@@ -202,7 +202,6 @@ function selectPreset(id: DndPresetId) {
 
 .github-row-link {
   font-size: 14px;
-  min-height: 40px;
 }
 
 .bottom-links {

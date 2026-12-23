@@ -84,6 +84,7 @@ export interface SiteContent {
   }
   work: {
     heading: string
+    openSourceHeading: string
     stories: WorkStory[]
     experienceHeading: string
     roles: RoleItem[]

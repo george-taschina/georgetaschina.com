@@ -30,3 +30,9 @@ test('locale head has html lang, self canonical and hreflang set', () => {
   assert.ok(en.link.some((l) => l.rel === 'canonical' && l.href === 'https://georgetaschina.com/en'))
   assert.ok(en.link.some((l) => l.rel === 'alternate' && l.hreflang === 'it' && l.href === 'https://georgetaschina.com/'))
 })
+
+test('locale head includes matching PNG and apple touch icon links', () => {
+  const head = buildLocaleHead('it')
+  assert.ok(head.link.some((l) => l.rel === 'icon' && l.href === '/favicon-32x32.png'))
+  assert.ok(head.link.some((l) => l.rel === 'apple-touch-icon' && l.href === '/apple-touch-icon.png'))
+})

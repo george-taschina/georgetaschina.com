@@ -19,6 +19,11 @@ test('all page components exist in app/components with expected hooks', () => {
   }
   const work = read('app/components/WorkStories.vue')
   assert.ok(!work.includes('loading="lazy"'), 'ChefHub story image must load eagerly (small local webp, no lazy blank/CLS)')
+  assert.ok(work.includes('work.openSourceHeading'), 'WorkStories must render the spec openSourceHeading label above repos')
+  const qTag = (demo.match(/<p[^>]*data-test="dnd-question"[^>]*>/) || [''])[0]
+  assert.ok(qTag.includes('lang="en"'), 'verbatim English question on Italian page must have lang="en"')
+  const catCss = (read('app/components/OffDuty.vue').match(/\.cat-note\s*\{[^}]*\}/) || [''])[0]
+  assert.ok(catCss.includes('border-left') && catCss.includes('var(--red)'), 'MerdGatto note keeps spec hairline with red left rule')
 })
 
 test('pages and app shell use GeorgePage without NuxtLayout', () => {

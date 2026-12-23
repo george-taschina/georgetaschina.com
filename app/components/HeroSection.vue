@@ -13,7 +13,7 @@ defineProps<{
         <div class="hero-head min-w-0">
           <div class="hero-red-bar" aria-hidden="true"></div>
           <h1 id="hero-title" class="display-title hero-enter">
-            <span class="h1-greet">{{ hero.kicker }}</span>{{ hero.title }}
+            <span class="h1-greet">{{ hero.kicker }}</span> {{ hero.title }}
           </h1>
         </div>
 
@@ -115,7 +115,27 @@ defineProps<{
 
 .caption-link {
   font-size: 14px;
-  min-height: 40px;
+}
+
+/* Tablet portrait (768-1023px): compact side-by-side so lead and CTAs are on the first screen */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-inner {
+    position: relative;
+    min-height: 560px;
+  }
+
+  .hero-head, .hero-body {
+    max-width: 58%;
+  }
+
+  .hero-figure {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    max-width: 310px;
+    margin: 0;
+  }
 }
 
 /* Desktop: text flows naturally on left, portrait pinned top-right */

@@ -1,0 +1,11 @@
+node_modules
+.output
+.nuxt
+.cache
+.git
+.gitignore
+.taste-skill
+.superpowers
+Dockerfile
+.dockerignore
+*.log

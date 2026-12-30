@@ -52,6 +52,7 @@ export interface SiteContent {
     work: string
     offDuty: string
     contact: string
+    blog: string
     emailCta: string
     switchLabel: string
   }

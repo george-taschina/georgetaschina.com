@@ -7,6 +7,7 @@ export const content: SiteContent = {
     work: 'Work',
     offDuty: 'Off the clock',
     contact: 'Contact',
+    blog: 'Writing',
     emailCta: 'Email me',
     switchLabel: 'IT',
   },

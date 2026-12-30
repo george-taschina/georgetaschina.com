@@ -22,6 +22,7 @@ const skipLabel = props.lang === 'it' ? 'Salta al contenuto' : 'Skip to content'
         <nav class="header-nav" :aria-label="lang === 'it' ? 'Navigazione principale' : 'Main navigation'">
           <a class="nav-link" href="#work">{{ nav.work }}</a>
           <a class="nav-link" href="#off-duty">{{ nav.offDuty }}</a>
+          <a class="nav-link" :href="lang === 'it' ? '/blog' : '/en/blog'">{{ nav.blog }}</a>
           <a class="nav-link" href="#contact">{{ nav.contact }}</a>
         </nav>
         <a

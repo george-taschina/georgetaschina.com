@@ -133,14 +133,14 @@ const italian: Article = {
       heading: 'Abracadabra',
       paragraphs: [
         'Per questo continuo a tornare ad abracadabra. Si dice spesso che significhi «creo mentre parlo». È una traduzione bellissima e, per quanto ho potuto verificare, non dimostrata. L’origine della parola è incerta. Uno dei primi usi documentati non era un’esclamazione, ma un amuleto scritto contro la febbre, copiato riga dopo riga mentre le lettere si riducevano.',
-        'Continuo comunque a volere quella parola, non come traduzione, ma come metafora. Scriviamo una frase e chiediamo un’immagine, una bozza, una melodia, un diagramma, del codice. Compare una prima versione. Le rispondiamo con un’altra frase. La distanza tra desiderare e vedere si è accorciata. Oggi gli strumenti per generare immagini lavorano con il linguaggio comune e migliorano quando l’istruzione è concreta, non magica.',
+        'Continuo comunque a volere quella parola, non come traduzione, ma come metafora. Scriviamo una frase e chiediamo un’immagine, una bozza, una melodia, un diagramma, del codice. Compare una prima versione. Rispondiamo con un'altra frase. La distanza tra desiderare e vedere si è azzerata. Oggi gli strumenti per generare immagini lavorano con il linguaggio comune e migliorano quando l’istruzione è concreta, non magica.',
         'Sembra un’incantazione. Non lo è. Il sistema non comprende una vocazione. Non desidera ciò che desideriamo noi. Produce una continuazione plausibile della richiesta usando materiali creati da esseri umani, infrastrutture, elettricità e lavoro. Noi forniamo l’intenzione; il sistema produce possibilità; noi decidiamo cosa tenere e quale significato dare al risultato.',
       ],
     },
     {
       heading: 'Il desiderio dietro il prompt',
       paragraphs: [
-        'È qui che La legge del desiderio di Massimo Recalcati mi è utile, ed è qui che devo essere chiaro sulla distanza tra noi. Non condivido l’orizzonte religioso del libro. Recalcati non sta scrivendo sulle macchine. Quello che raccolgo è una distinzione che i nostri strumenti faticano a fare: il desiderio non coincide con il prossimo desiderio da soddisfare.',
+        'È qui che La legge del desiderio di Massimo Recalcati mi è utile, ed è qui che devo essere chiaro sulla distanza tra noi. Non condivido l’orizzonte religioso del libro. Recalcati non sta scrivendo sulle macchine. Quello che raccolgo è una distinzione che i nostri strumenti faticano a fare: il desiderio non coincide con la prossima voglia da soddisfare.',
         'Un sistema capace di soddisfare la frase che ha davanti può facilmente lusingare l’appetito. Non può dirci se quella frase meritava di essere pronunciata. Un prompt può dire «fai questo». Non può dire «questo è ciò a cui serve la mia vita». Quando il costo di una prima versione scende quasi a zero, la cosa rara non è più la produzione. È la misura.',
       ],
     },

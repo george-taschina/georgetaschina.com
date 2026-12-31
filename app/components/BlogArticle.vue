@@ -30,7 +30,7 @@ useHead({
 
 <template>
   <div class="site-root">
-    <BlogHeader :lang="lang" :nav="nav" :eyebrow="lang === 'it' ? 'Scritti' : 'Writing'" />
+    <BlogHeader :lang="lang" :nav="nav" :eyebrow="lang === 'it' ? 'Scritti' : 'Writing'" on-article />
     <main id="main" class="article-page">
       <header class="article-hero">
         <div class="site-wrap">

@@ -2,9 +2,11 @@
 import type { Locale, SiteContent } from '../lib/content.types'
 import { getAlternatePath, getLocalePath } from '../lib/seo'
 
-const props = defineProps<{ lang: Locale; nav: SiteContent['nav']; eyebrow: string }>()
+const props = defineProps<{ lang: Locale; nav: SiteContent['nav']; eyebrow: string; onArticle?: boolean }>()
 const altLang = props.lang === 'it' ? 'en' : 'it'
-const altHref = props.lang === 'it' ? '/en/blog/abracadabra-ai-and-the-human-desire-to-play-god' : '/blog/abracadabra-ai-and-the-human-desire-to-play-god'
+const altHref = props.onArticle
+  ? (props.lang === 'it' ? '/en/blog/abracadabra-ai-and-the-human-desire-to-play-god' : '/blog/abracadabra-ai-and-the-human-desire-to-play-god')
+  : (props.lang === 'it' ? '/en/blog' : '/blog')
 </script>
 
 <template>
